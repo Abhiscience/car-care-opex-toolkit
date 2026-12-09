@@ -1,0 +1,76 @@
+=== 1. EBITDA bridge 9M25 -> 9M26 (AED m) ===
+Reported EBITDA change      : +853  (26.2%)
+  Underlying (operations)   : +416  (49% of the change)
+  Inventory gains delta     : +528
+  Other one-offs delta      : -91  (derived: 9M25 -35, 9M26 -126)
+  Non-underlying total      : +437  (51%)
+Underlying EBITDA growth 13.6% vs reported 26.2%
+Q3 26 alone: underlying EBITDA AED 1,252 m (+13.3%, record); net profit AED 818 m vs 811 m (+0.9%); zero net inventory gain
+
+=== 2. Non-fuel retail 9M 2026 (AED m) ===
+NFR GP 797 (+12.4%) on revenue 1,417 -> gross margin 56.2%
+LTM (Q4 25 + 9M 26): GP 1,073 | revenue 1,917
+Oasis (GCC c-store) GP 306 = 38.4% of NFR GP (+8.9%)
+Property + car care + VIC + other GP: 491 vs 428 -> +14.7% (derived)
+Car care is still NOT disclosed separately.
+
+=== 3. Derived car-care transaction count (UAE) ===
+C-store transactions 9M26 ≈ 34.3-35.8 m -> car wash + lube ≈ 4.5-6.0 m in 9M (≈ 6.0-7.9 m a year)
+Non-fuel transactions grew only +1.8% vs NFR GP +12.4%: growth is mix/price/property, not footfall
+VIC fresh tests 1,047k in 9M (+7.9%) ≈ 1.40 m a year run-rate
+
+=== 4. UAE quick-lube market & ADNOC capacity (illustrative) ===
+Market lube jobs/yr ≈ 9.1 m ≈ AED 2.0 bn
+Aftermarket (IMARC 2024) ≈ AED 26.8 bn ≈ AED 5,879 per vehicle/yr
+utilisation  jobs_per_bay_day  jobs_yr_k market_share  lube_revenue_aed_m share_of_LTM_NFR_rev
+        35%              11.2        752         8.2%                 165                   9%
+        45%              14.4        967        10.6%                 213                  11%
+        55%              17.6       1182        13.0%                 260                  14%
+        65%              20.8       1397        15.3%                 307                  16%
+        75%              24.0       1612        17.7%                 355                  18%
+=> Every +10 pp bay utilisation on 184 bays ≈ AED 47 m revenue/yr (lube only)
+
+=== 5. Attach-rate lever at 55% utilisation (add-on AED 180) ===
+ attach_rate  addon_ticket_aed  addon_revenue_aed_m
+         0.1               180                 21.0
+         0.2               180                 43.0
+         0.3               180                 64.0 
+
+=== 6. Retention 45% -> 60%: ≈ AED 39 m extra lube revenue/yr
+=== 6. Retention 45% -> 70%: ≈ AED 65 m extra lube revenue/yr
+
+=== 7. Combined illustrative upside (util +10pp, attach 20%, retention 45->60%) ===
+Revenue ≈ AED 129 m/yr
+  low  margin 45%: GP ≈ AED 58 m = 5.4% of LTM NFR GP (AED 1,073 m)
+  base margin 56%: GP ≈ AED 73 m = 6.8% of LTM NFR GP (AED 1,073 m)
+  high margin 60%: GP ≈ AED 78 m = 7.2% of LTM NFR GP (AED 1,073 m)
+
+=== 8. OEM partnership prioritisation (score 0-5, weights 40/30/30) ===
+                         brand  share_2025  dealer_network_depth  parc_growth  new_units_2025  partner_fit_score
+Chinese brands (combined est.)       0.175                     2            5         58760.0               4.13
+                        Toyota       0.244                     5            2         81928.0               2.90
+           Nissan (signed MoU)       0.141                     4            1         47344.0               2.06
+
+Charts written to ./charts/
+
+=== 10. Change log vs previous model version ===
+                     figure                           was                                         now                status
+        NFR GP 9M26 (AED m) 797 (H1 522 + Q3 275, summed)                                         797 Confirmed, now direct
+      Oasis share of NFR GP                   >40% (≥319)                 38.4% (306, GCC c-store GP)          REVISED down
+      Non-store NFR GP 9M26                          ≤478                            491 (+14.7% YoY)            REVISED up
+                 NFR margin                ~56% (Q3 only)                                  56.2% (9M)             Confirmed
+         NFR GP denominator             1,063 (9M ÷ 0.75)                                 1,073 (LTM)        REVISED method
+      ADNOC Rewards members                  2.8 m (+15%)                             2.90 m (+14.8%)               UPDATED
+ Stations UAE / KSA / Egypt              ~569 / 231 / 245                     570 / 264 / 247 (1,081)               UPDATED
+        Vehicle inspections               ~800k/yr (2022) 1,047k fresh tests in 9M (+7.8%), ~1.4 m/yr         UPDATED, +75%
+               Rental units                         1,181                      1,168 occupied/awarded               UPDATED
+           EV charge points                402 (end-2025)                                433 (+17.7%)               UPDATED
+              The Hub sites                 6 + 5 planned                   8 operational, 30 by 2030               UPDATED
+             Americana QSRs                     up to 200                           14 open, 13 in Q4               UPDATED
+           Car wash tunnels                           n/a                8; ~50% auto washes upgraded                   NEW
+    Fix Mate car care brand                           n/a                          4 outlets (tenant)                   NEW
+          Non-fuel txns UAE                           n/a                           40.3 m 9M (+1.9%)                   NEW
+   Car wash + lube txns UAE                           n/a                      4.5-6.0 m 9M (derived)                   NEW
+EBITDA / underlying / NP 9M         885 / 944 / 791 USD m                 4,103 / 3,467 / 2,904 AED m   Confirmed (now AED)
+         Inventory gains 9M               234 → 762 AED m                                   234 → 762             Confirmed
+  Other one-offs (residual)                     not split                            -35 → -126 AED m                   NEW

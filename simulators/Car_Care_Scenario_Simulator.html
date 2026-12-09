@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Care Scenario Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics-desk calculator for a C-suite panel — sober, exact, every input sourced
+   IDEA: an analyst's what-if sheet: levers on the left, the live P&L answer pinned beside them
+   PICTURE: the big GP figure with an L1/L2/L3 stacked bar, then a histogram and a tornado
+   COLOUR and TYPE: pale pink ground, ink, teal for levers, claret for risk; Libre Franklin 800/400
+   LAYOUT: two columns above 960px (inputs | sticky result), stacked below; MC + tornado full width */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#261d19);--ink:light-dark(#1a1817,#f3ebe7);
+--ink2:light-dark(#5a4f4b,#b9aca6);--rule:light-dark(#e9c9bf,#3d302b);
+--teal:light-dark(#0d7680,#3fb3bc);--claret:light-dark(#990f3d,#e0567f);--sand:light-dark(#c9a227,#d9b54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(28px,4.2vw,44px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:22px;line-height:1.15;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.sub{color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2)}
+.tag{font-size:13px;font-weight:600;white-space:nowrap}
+.tag.pub{color:var(--teal)}.tag.ass{color:var(--claret)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.res{position:sticky;top:16px;align-self:start;order:2}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.big{font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--ink2)}
+.stackbar{display:flex;height:38px;border-radius:6px;overflow:hidden;margin:6px 0 10px}
+.stackbar div{transition:flex-basis .25s}
+.legend{display:grid;gap:6px;font-size:14px}
+.legend div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center}
+.sw{width:14px;height:14px;border-radius:3px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sl{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.sl .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-weight:800;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sl input{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-top:-6px}
+.sl .why{font-size:13px;color:var(--ink2);margin-top:6px}
+.fixed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:960px){.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.fig{position:relative;min-height:300px;margin-top:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.pct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pct div{border-top:3px solid var(--rule);padding-top:6px}
+.pct b{display:block;font-size:24px;font-weight:800;white-space:nowrap}
+.pct span{font-size:13px;color:var(--ink2)}
+.tor{display:grid;gap:8px;margin-top:14px}
+.tr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:22px}
+.track .lo,.track .hi{position:absolute;top:0;bottom:0}
+.track .lo{background:var(--claret);border-radius:3px 0 0 3px}.track .hi{background:var(--teal);border-radius:0 3px 3px 0}
+.track .mid{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+@media(max-width:520px){.tr{grid-template-columns:7em minmax(0,1fr) 2.8em;font-size:13px}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink2)}
+.foot{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.stackbar div{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Three bay-level levers could add about AED 68 m of gross profit a year, roughly 6% of non-fuel retail</h1>
+  <p class="sub">Scenario simulator for ADNOC Distribution's 184 lube bays: L1 bay utilisation, L2 add-on attach, L3 customer retention. Move any assumption and the answer updates. Model v3, refreshed to the Q3/9M 2026 results (9 Nov 2026).</p>
+
+  <div class="grid">
+    <aside class="res card" aria-live="polite">
+      <div class="note">Gross profit uplift, AED per year</div>
+      <div class="big" id="gp">—</div>
+      <div class="kpis">
+        <div class="kpi"><b id="rev">—</b><span>Revenue uplift</span></div>
+        <div class="kpi"><b id="pct">—</b><span>of LTM NFR gross profit (AED 1,073 m)</span></div>
+      </div>
+      <div class="note">Revenue split by lever</div>
+      <div class="stackbar" id="bar"></div>
+      <div class="legend" id="leg"></div>
+      <p class="note" style="margin-top:14px" id="jobsline"></p>
+    </aside>
+
+    <div>
+      <div class="presets" role="group" aria-label="Presets">
+        <button id="p-con" type="button">Conservative</button>
+        <button id="p-base" type="button">Base</button>
+        <button id="p-amb" type="button">Ambitious</button>
+        <button id="p-reset" type="button">Reset</button>
+      </div>
+      <p class="note">Conservative and Ambitious set every input to its weak or strong end at once (AED ~11 m and ~289 m gross profit). All extremes together are unlikely, so read them as stress bounds; the Monte Carlo P10–P90 is the realistic range.</p>
+      <div class="fixed">
+        <div class="sl"><div class="top"><label>Lube bays</label><output>184</output></div>
+          <div class="why"><span class="tag pub">[PUBLIC]</span> Nissan Middle East × ADNOC Distribution MoU release, 1 May 2026. Fixed.</div></div>
+        <div class="sl"><div class="top"><label>LTM NFR gross profit</label><output>AED 1,073 m</output></div>
+          <div class="why"><span class="tag pub">[PUBLIC]</span> 9M 2026 AED 797 m (Q3 MD&amp;A, 9 Nov 2026) + Q4 2025 AED 276 m (FY25 MD&amp;A, 3 Feb 2026). Fixed denominator.</div></div>
+      </div>
+      <div class="sliders" id="sliders"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="card">
+    <h2>Monte Carlo: how wide is the range?</h2>
+    <p class="sub">Draws every assumption from a triangular distribution (low, base, high) and recomputes gross profit 5,000 times. Fixed seed, so results repeat.</p>
+    <button class="go" id="mc" type="button">Run 5,000 scenarios</button>
+    <div class="fig" id="histfig"><svg id="hist" role="img" aria-label="Histogram of simulated gross profit"></svg></div>
+    <div class="pct" id="pcts"></div>
+  </div>
+  <div class="card">
+    <h2>Tornado: which assumption matters most</h2>
+    <p class="sub">Swing in gross profit when each input moves from its low to its high value, holding the others at the current settings.</p>
+    <div class="tor" id="tor"></div>
+    <p class="note" style="margin-top:12px"><span style="color:var(--claret);font-weight:600">■</span> low value &nbsp; <span style="color:var(--teal);font-weight:600">■</span> high value &nbsp; │ current result. Right column: swing, AED m.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>How the model works</h2>
+  <table class="stack">
+    <thead><tr><th>Line</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>Capacity</td><td>jobs per bay per day = bay hours × 60 ÷ job minutes</td></tr>
+      <tr><td>Jobs</td><td>184 × capacity × (baseline utilisation + Δ utilisation) × 365</td></tr>
+      <tr><td>L1 Utilisation</td><td>184 × capacity × Δ utilisation × 365 × lube ticket</td></tr>
+      <tr><td>L2 Attach</td><td>jobs × attach rate × add-on ticket</td></tr>
+      <tr><td>L3 Retention</td><td>jobs × new-customer share × retention lift × oil changes per year × lube ticket</td></tr>
+      <tr><td>Gross profit</td><td>(L1 + L2 + L3) × gross margin; % uplift = GP ÷ AED 1,073 m</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:12px">Excludes car wash subscriptions, B2B fleets, OEM-partner volumes and the inspection-to-repair funnel. L3 counts one year of extra visits from the retained cohort. Public NFR gross margin was 56.2% in 9M 2026, inside the 45–60% margin range used here; car care margin itself is not disclosed.</p>
+  <p class="foot">Outside-in estimates by a candidate; to be validated by mystery-shop baseline.</p>
+  <p class="note">Prepared by Abhinav Sharma from public information only. Not affiliated with or endorsed by ADNOC Distribution.</p>
+</div></section>
+
+<script>
+{
+/*MODEL*/
+const BAYS=184, NFR=1073;
+const IN=[
+ {k:'ticket',l:'Lube ticket',u:'AED',v:[180,220,280],st:5,f:x=>'AED '+x,why:'Quick-lube ticket incl. filter. Verify: price boards, P3.'},
+ {k:'job',l:'Job time',u:'min',v:[25,30,40],st:1,f:x=>x+' min',why:'Lube job incl. handover. Verify: mystery-shop timings, P7.'},
+ {k:'hours',l:'Bay hours per day',u:'h',v:[14,16,18],st:.5,f:x=>x+' h',why:'Operating hours. Verify: site visits, station locator hours.'},
+ {k:'dutil',l:'Δ utilisation',u:'pp',v:[5,10,15],st:.5,f:x=>'+'+x+' pp',why:'Uplift from bay SOP, booking, reminders. Verify: observed jobs/hour, P7.'},
+ {k:'ubase',l:'Baseline utilisation',u:'%',v:[35,45,55],st:1,f:x=>x+'%',why:'Today’s bay use. Verify: car counts per bay-hour, P7.'},
+ {k:'attach',l:'Attach rate',u:'%',v:[10,20,30],st:1,f:x=>x+'%',why:'Tyres, batteries, filters, AC per job. Verify: upsell offered Y/N, P7.'},
+ {k:'addon',l:'Add-on ticket',u:'AED',v:[140,180,240],st:5,f:x=>'AED '+x,why:'Average add-on sale. Verify: service menus, P3.'},
+ {k:'ret',l:'Retention lift',u:'pp',v:[5,15,25],st:1,f:x=>'+'+x+' pp',why:'Repeat-rate gain from reminders via Rewards. Verify: pilot control group.'},
+ {k:'newc',l:'New-customer share',u:'%',v:[40,50,60],st:1,f:x=>x+'%',why:'Share of jobs from first-time customers. Verify: exit survey, P7.'},
+ {k:'chg',l:'Oil changes per year',u:'',v:[1.5,2,2.5],st:.1,f:x=>x.toFixed(1),why:'UAE ~25–30k km/yr at 10–15k km intervals. Verify: OEM service schedules.'},
+ {k:'margin',l:'Gross margin',u:'%',v:[45,52.5,60],st:.5,f:x=>x+'%',why:'Car care GP margin; public NFR margin 56.2% (9M 2026) as anchor.'}
+];
+const pctKeys=new Set(['dutil','ubase','attach','ret','newc','margin']);
+const toModel=s=>{const o={};for(const i of IN)o[i.k]=pctKeys.has(i.k)?s[i.k]/100:s[i.k];return o};
+function model(s){const v=toModel(s),cap=v.hours*60/v.job,jobs=BAYS*cap*(v.ubase+v.dutil)*365;
+ const L1=BAYS*cap*v.dutil*365*v.ticket/1e6,L2=jobs*v.attach*v.addon/1e6,L3=jobs*v.newc*v.ret*v.chg*v.ticket/1e6,rev=L1+L2+L3;
+ return {L1,L2,L3,rev,gp:rev*v.margin,jobs,cap}}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function tri(u,a,c,b){const F=(c-a)/(b-a);return u<F?a+Math.sqrt(u*(b-a)*(c-a)):b-Math.sqrt((1-u)*(b-a)*(b-c))}
+function monte(n,seed){const r=rng(seed),out=new Float64Array(n);for(let j=0;j<n;j++){const s={};for(const i of IN)s[i.k]=tri(r(),i.v[0],i.v[1],i.v[2]);out[j]=model(s).gp}return out.sort()}
+const q=(a,p)=>{const x=(a.length-1)*p,lo=Math.floor(x);return a[lo]+(a[Math.min(lo+1,a.length-1)]-a[lo])*(x-lo)};
+function tornado(s){return IN.map(i=>{const lo=model({...s,[i.k]:i.v[0]}).gp,hi=model({...s,[i.k]:i.v[2]}).gp;return{i,lo,hi,sw:Math.abs(hi-lo)}}).sort((a,b)=>b.sw-a.sw)}
+/*END*/
+
+const $=id=>document.getElementById(id);
+const base=()=>Object.fromEntries(IN.map(i=>[i.k,i.v[1]]));
+const PRE={con:()=>Object.fromEntries(IN.map(i=>[i.k,i.k==='job'?i.v[2]:i.v[0]])),base,amb:()=>Object.fromEntries(IN.map(i=>[i.k,i.k==='job'?i.v[0]:i.v[2]]))};
+let S=base();
+const C={L1:'var(--teal)',L2:'var(--sand)',L3:'var(--claret)'};
+const NM={L1:'L1 Utilisation',L2:'L2 Attach',L3:'L3 Retention'};
+const m1=x=>'AED '+x.toFixed(1)+' m';
+
+$('sliders').innerHTML=IN.map(i=>`<div class="sl"><div class="top"><label for="s-${i.k}">${i.l}</label><output id="o-${i.k}"></output></div>
+<input type="range" id="s-${i.k}" min="${i.v[0]}" max="${i.v[2]}" step="${i.st}" value="${i.v[1]}">
+<div class="ends"><span>low ${i.f(i.v[0])}</span><span>base ${i.f(i.v[1])}</span><span>high ${i.f(i.v[2])}</span></div>
+<div class="why"><span class="tag ass">[ASSUMPTION]</span> ${i.why}</div></div>`).join('');
+
+function render(){
+ const r=model(S);
+ for(const i of IN){$('s-'+i.k).value=S[i.k];$('o-'+i.k).textContent=i.f(+S[i.k])}
+ $('gp').textContent=m1(r.gp);$('rev').textContent=m1(r.rev);$('pct').textContent=(r.gp/NFR*100).toFixed(1)+'%';
+ $('bar').innerHTML=['L1','L2','L3'].map(k=>`<div style="flex:0 0 ${r[k]/r.rev*100}%;background:${C[k]}" title="${NM[k]}"></div>`).join('');
+ $('leg').innerHTML=['L1','L2','L3'].map(k=>`<div><span class="sw" style="background:${C[k]}"></span><span>${NM[k]}</span><span class="num">${m1(r[k])} · ${(r[k]/r.rev*100).toFixed(0)}%</span></div>`).join('');
+ $('jobsline').textContent=`${r.cap.toFixed(1)} jobs per bay per day at full use; ${(r.jobs/1e6).toFixed(2)} m lube jobs a year at ${(+S.ubase+ +S.dutil).toFixed(1)}% utilisation.`;
+ const t=tornado(S),mx=Math.max(...t.flatMap(x=>[x.lo,x.hi]),r.gp),mn=Math.min(...t.flatMap(x=>[x.lo,x.hi]),r.gp),span=mx-mn||1,P=x=>(x-mn)/span*100;
+ $('tor').innerHTML=t.map(({i,lo,hi,sw})=>{const a=Math.min(lo,hi),b=Math.max(lo,hi),loIsLeft=lo<=hi;
+  const left=`<div class="${loIsLeft?'lo':'hi'}" style="left:${P(a)}%;width:${P(r.gp)-P(a)}%"></div>`,right=`<div class="${loIsLeft?'hi':'lo'}" style="left:${P(r.gp)}%;width:${P(b)-P(r.gp)}%"></div>`;
+  return `<div class="tr"><span>${i.l}</span><div class="track" title="${m1(lo)} at low, ${m1(hi)} at high">${left}${right}<div class="mid" style="left:${P(r.gp)}%"></div></div><span class="num">${sw.toFixed(1)}</span></div>`}).join('');
+ document.querySelectorAll('.presets button').forEach(b=>b.removeAttribute('aria-pressed'));
+ for(const k of ['con','base','amb']){const p=PRE[k]();if(IN.every(i=>+S[i.k]===p[i.k]))$('p-'+k).setAttribute('aria-pressed','true')}
+}
+IN.forEach(i=>$('s-'+i.k).addEventListener('input',e=>{S[i.k]=+e.target.value;render()}));
+$('p-con').onclick=()=>{S=PRE.con();render()};$('p-base').onclick=()=>{S=base();render()};$('p-amb').onclick=()=>{S=PRE.amb();render()};
+$('p-reset').onclick=()=>{S=base();MC=null;drawHist();render()};
+
+let MC=null;const svg=$('hist');
+function drawHist(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ if(!MC){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--ink2)" font-size="14">Press “Run 5,000 scenarios” to see the distribution</text>`;$('pcts').innerHTML='';return}
+ const pl=36,pr=12,pt=26,pb=34,lo=Math.floor(MC[0]/5)*5,hi=Math.ceil(MC[MC.length-1]/5)*5,nb=Math.max(12,Math.min(40,Math.floor((W-pl-pr)/14))),bw=(hi-lo)/nb,cnt=new Array(nb).fill(0);
+ for(const x of MC)cnt[Math.min(nb-1,Math.floor((x-lo)/bw))]++;
+ const mxc=Math.max(...cnt),X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),Y=c=>H-pb-c/mxc*(H-pt-pb);
+ const p10=q(MC,.1),p50=q(MC,.5),p90=q(MC,.9);
+ let g=cnt.map((c,j)=>{const v=lo+j*bw+bw/2;const col=v<p10||v>p90?'var(--rule)':'var(--teal)';return`<rect x="${X(lo+j*bw)+1}" y="${Y(c)}" width="${Math.max(1,X(lo+bw)-X(lo)-2)}" height="${H-pb-Y(c)}" fill="${col}"/>`}).join('');
+ const step=W<520?20:10;for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<text x="${X(v)}" y="${H-pb+18}" text-anchor="middle" font-size="13" fill="var(--ink2)">${v}</text>`;
+ g+=`<text x="${W-pr}" y="${H-4}" text-anchor="end" font-size="13" fill="var(--ink2)">Gross profit, AED m</text><line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--ink2)"/>`;
+ [[p10,'P10'],[p50,'P50'],[p90,'P90']].forEach(([v,l])=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${pt-4}" y2="${H-pb}" stroke="var(--ink)" stroke-width="${l==='P50'?2:1}" stroke-dasharray="${l==='P50'?'':'4 3'}"/><text x="${X(v)}" y="${pt-10}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${l}</text>`});
+ svg.innerHTML=g;
+ $('pcts').innerHTML=[[p10,'P10 · downside'],[p50,'P50 · median'],[p90,'P90 · upside']].map(([v,l])=>`<div><b>${m1(v)}</b><span>${l} · ${(v/NFR*100).toFixed(1)}% of NFR GP</span></div>`).join('');
+}
+const ro=new ResizeObserver(drawHist);ro.observe(svg);
+$('mc').onclick=()=>{MC=monte(5000,20261127);drawHist()};
+render();drawHist();
+}
+</script>
+</body>
+</html>

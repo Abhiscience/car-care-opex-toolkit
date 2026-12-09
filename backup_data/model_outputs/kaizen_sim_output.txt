@@ -1,0 +1,87 @@
+Current  cycle 27.6 min | arrivals 17.7/site-day | served 12.6 | balk 28.7% | util 42.5% | wait 3.1 min | >10min 12.7% | attach 19.4% | rev AED 205.0 m | GP AED 105.2 m
+Future   cycle 20.0 min | arrivals 22.8/site-day | served 18.4 | balk 19.0% | util 46.0% | wait 3.9 min | >10min 16.8% | attach 23.8% | rev AED 309.6 m | GP AED 160.9 m
+GP uplift AED 55.7 m/yr = 5.2% of LTM NFR GP; jobs +391,711/yr
+
+Waterfall (added cumulatively in order K1..K8):
+  K1 5S + pre-kitted oil/filter by model              +AED   2.5 m  (cycle 25.7, balk 26.9%)
+  K2 Digital check-in (Rewards app / plate read)      +AED   2.9 m  (cycle 23.6, balk 24.9%)
+  K3 Pit-and-top choreography (2 techs in parallel)   +AED   3.8 m  (cycle 21.2, balk 22.4%)
+  K4 Pay-at-bay handheld POS                          +AED   2.0 m  (cycle 20.0, balk 21.1%)
+  K5 Standard digital 10-point check with photos      +AED   3.1 m  (cycle 20.0, balk 21.4%)
+  K6 Poka-yoke QC checklist (plug torque, level, cap) +AED   1.8 m  (cycle 20.0, balk 21.1%)
+  K7 Booking slots + Rewards service reminders        +AED  17.6 m  (cycle 20.0, balk 18.9%)
+  K8 Lube prompt + first-visit oil check at the pump  +AED  21.9 m  (cycle 20.0, balk 19.0%)
+
+Stand-alone (each kaizen alone vs current):
+  K1 +AED   2.5 m
+  K2 +AED   2.8 m
+  K3 +AED   3.3 m
+  K4 +AED   1.5 m
+  K5 +AED   3.0 m
+  K6 +AED   1.6 m
+  K7 +AED  15.5 m
+  K8 +AED  19.0 m
+
+Sensitivity (demand, patience) -> full-kaizen GP uplift:
+  demand 14 patience 8: current util 34% balk 28% -> +AED 47.7 m
+  demand 14 patience 15: current util 36% balk 24% -> +AED 47.7 m
+  demand 14 patience 25: current util 38% balk 20% -> +AED 47.1 m
+  demand 18 patience 8: current util 40% balk 32% -> +AED 55.3 m
+  demand 18 patience 15: current util 43% balk 29% -> +AED 55.7 m
+  demand 18 patience 25: current util 45% balk 25% -> +AED 55.6 m
+  demand 24 patience 8: current util 49% balk 40% -> +AED 59.8 m
+  demand 24 patience 15: current util 52% balk 36% -> +AED 60.9 m
+  demand 24 patience 25: current util 55% balk 32% -> +AED 60.9 m
+
+Already-in-place check (all kaizens; adoption set to low / base / high together):
+  low (little in place)  current cycle 29.6 min, balk 33% -> +AED 64.5 m
+  base                   current cycle 27.6 min, balk 29% -> +AED 55.7 m
+  high (much in place)   current cycle 24.9 min, balk 26% -> +AED 37.2 m
+  nothing in place       current cycle 30.0 min, balk 33% -> +AED 68.1 m  (previous version)
+
+Playbook value tables: each kaizen on its own, AED m GP/yr (rows: already in place none/base/high; cols: demand 14/18/24)
+  K1 5S + pre-kitted oil/filter by model  [Unknown]
+     none    0%:   3.2    3.2    5.6
+     base   25%:   2.5    2.5    4.5
+     high   50%:   1.5    1.8    2.9
+  K2 Digital check-in (Rewards app / plate read)  [Exists for fuel]
+     none    0%:   3.0    3.3    5.8
+     base   15%:   2.6    2.8    5.1
+     high   40%:   1.5    2.1    3.5
+  K3 Pit-and-top choreography (2 techs in parallel)  [Unknown]
+     none    0%:   3.6    4.0    6.7
+     base   20%:   3.0    3.3    5.6
+     high   50%:   1.6    2.3    3.3
+  K4 Pay-at-bay handheld POS  [Partly done]
+     none    0%:   2.7    2.6    4.4
+     base   40%:   1.8    1.5    3.0
+     high   70%:   0.8    0.8    1.3
+  K5 Standard digital 10-point check with photos  [Partly done]
+     none    0%:   5.3    5.9    6.7
+     base   50%:   2.5    3.0    3.2
+     high   70%:   1.5    1.6    1.9
+  K6 Poka-yoke QC checklist (plug torque, level, cap)  [Coming via Nissan]
+     none    0%:   1.7    2.4    2.7
+     base   30%:   1.1    1.6    1.8
+     high   60%:   0.7    1.0    1.0
+  K7 Booking slots + Rewards service reminders  [Started for car wash]
+     none    0%:  12.5   16.6   19.6
+     base   15%:  11.1   15.5   16.3
+     high   30%:   8.8    9.1   14.5
+  K8 Lube prompt + first-visit oil check at the pump  [Built for shop & wash, not lube]
+     none    0%:  23.7   21.5   17.1
+     base   10%:  20.7   19.0   15.8
+     high   25%:  16.4   14.1   11.4
+
+K8 impact for ADNOC (on its own vs today's network, base 'already in place' 10%):
+  a) known-car prompt only           +AED   7.1 m  (+0.86 jobs/site-day)
+  b) + first-visit check, bay now    +AED   4.0 m
+  c) + first-visit check, booked     +AED   7.9 m
+  K8 total                           +AED  19.0 m GP, +AED 37.2 m revenue, +152k jobs/yr
+  checks 23.3/site-day, attendant 1.11 h/site-day, opted-in cars ~90k/month at start (falls as the database fills)
+  Monte Carlo (150 draws): P10 +AED 17.2 m | P50 +AED 22.4 m | P90 +AED 29.6 m
+
+K9 Engage offers (not in the K1-K8 headline):
+  K9 alone (offers follow the normal day)  +AED   3.4 m, balk 28.7% -> 29.8%
+  K9 on top of K7 (steered to quiet hours) +AED   3.9 m, balk 26.6% -> 27.4%
+  K1-K8 + K9                               +AED  61.0 m (K1-K8 alone +AED 55.7 m)

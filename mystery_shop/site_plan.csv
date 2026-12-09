@@ -1,0 +1,39 @@
+visit_id,date,weekday,slot,slot_window,brand,emirate,format,site,site_source,visit_mode,school_term
+V01,2026-12-07,Mon,WD_offpeak,10:00-15:00,Emarat Lube Express,Sharjah,Lube Express,Emarat Muwafjah,"PUBLIC: Gulf News, Nov 2025 (EVS rollout)",enquiry+observe,term
+V02,2026-12-07,Mon,WD_peak,07:00-09:00 or 17:00-21:00,ENOC AutoPro,Dubai,AutoPro,AutoPro Jumeirah Rd (opp. Sunset Mall),PUBLIC: dubizzle AutoPro guide,oil_change_if_due,term
+V03,2026-12-08,Tue,WD_offpeak,10:00-15:00,ENOC AutoPro,Sharjah,AutoPro,AutoPro Saja'a Industrial Area,PUBLIC: Michelin dealer locator,wash,term
+V04,2026-12-08,Tue,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Dubai,Standard,LOCATOR draw - Dubai (paired with AutoPro/Emarat catchments),P4 station locator,enquiry+observe,term
+V05,2026-12-09,Wed,WD_offpeak,10:00-15:00,ADNOC,Al Ain,Standard,LOCATOR draw - Al Ain,P4 station locator,wash,term
+V06,2026-12-10,Thu,WD_offpeak,10:00-15:00,ADNOC,Abu Dhabi,The Hub,The Hub by ADNOC - EV Megahub (commuter Hub),"PUBLIC: WAM, 12 Jan 2026",wash,term
+V07,2026-12-10,Thu,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Abu Dhabi,The Hub,The Hub by ADNOC - Saadiyat Island,"PUBLIC: Aletihad, 10 Feb 2026 (LuLu Daily)",enquiry+observe,term
+V08,2026-12-11,Fri,WD_offpeak,10:00-15:00,ADNOC,Dubai,Standard,LOCATOR draw - Dubai (paired with AutoPro/Emarat catchments),P4 station locator,enquiry+observe,term
+V09,2026-12-11,Fri,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Dubai,Standard,LOCATOR draw - Dubai (paired with AutoPro/Emarat catchments),P4 station locator,enquiry+observe,term
+V10,2026-12-12,Sat,WE,10:00-20:00 Sat/Sun,ADNOC,Sharjah,Standard,LOCATOR draw - Sharjah (paired with Maliha Rd / Muwafjah),P4 station locator,enquiry+observe,term
+V11,2026-12-12,Sat,WE,10:00-20:00 Sat/Sun,ENOC AutoPro,Northern Emirates,AutoPro,AutoPro Ras Al Khaimah (pick from AutoPro locator),PUBLIC: dubizzle (RAK presence),enquiry+observe,term
+V12,2026-12-12,Sat,WE,10:00-20:00 Sat/Sun,Emarat Lube Express,Northern Emirates,Lube Express,Emarat Ajman (pick from Emarat locator),emarat.ae locator,wash,term
+V13,2026-12-13,Sun,WE,10:00-20:00 Sat/Sun,ADNOC,Al Ain,Autoserv,Autoserv / car care near Al Bateen VIC,PUBLIC: ADNOC Dist release (Al Bateen VIC),wash,term
+V14,2026-12-13,Sun,WE,10:00-20:00 Sat/Sun,ADNOC,Al Ain,The Hub,"The Hub by ADNOC in Al Ain if listed, else LOCATOR draw",P4 station locator,enquiry+observe,term
+V15,2026-12-14,Mon,WD_offpeak,10:00-15:00,Emarat Lube Express,Dubai,Lube Express,Emarat Nahrawan,"PUBLIC: Gulf News, Nov 2025 (EVS rollout)",enquiry+observe,winter_break
+V16,2026-12-14,Mon,WD_peak,07:00-09:00 or 17:00-21:00,ENOC AutoPro,Dubai,AutoPro,AutoPro Al Khawaneej (50th site),"PUBLIC: Dubai Media Office, Jun 2023",enquiry+observe,winter_break
+V17,2026-12-14,Mon,WD_peak,07:00-09:00 or 17:00-21:00,Emarat Lube Express,Dubai,Lube Express,"Emarat Al Buhaira, Barsha South (EVS bay)","PUBLIC: Emarat release, 4 Nov 2025",enquiry+observe,winter_break
+V18,2026-12-15,Tue,WD_offpeak,10:00-15:00,ENOC AutoPro,Dubai,AutoPro,AutoPro beside Al Khail Mall,PUBLIC: dubizzle AutoPro guide,enquiry+observe,winter_break
+V19,2026-12-15,Tue,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Sharjah,Standard,LOCATOR draw - Sharjah (paired with Maliha Rd / Muwafjah),P4 station locator,enquiry+observe,winter_break
+V20,2026-12-16,Wed,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Al Ain,Standard,LOCATOR draw - Al Ain,P4 station locator,enquiry+observe,winter_break
+V21,2026-12-17,Thu,WD_offpeak,10:00-15:00,ADNOC,Abu Dhabi,Autoserv,Autoserv Khalifa Park or Yas Island (pick one open),"PUBLIC: Zawya, Dec 2016",enquiry+observe,winter_break
+V22,2026-12-17,Thu,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Abu Dhabi,Autoserv,"Autoserv Rabdan station, Al Mushrif","PUBLIC: ADNOC Dist / Zawya, Dec 2016",enquiry+observe,winter_break
+V23,2026-12-17,Thu,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Abu Dhabi,Standard,LOCATOR draw - Abu Dhabi island,P4 station locator,enquiry+observe,winter_break
+V24,2026-12-18,Fri,WD_offpeak,10:00-15:00,ADNOC,Northern Emirates,Standard,LOCATOR draw - Fujairah / Umm Al Quwain,P4 station locator,enquiry+observe,winter_break
+V25,2026-12-19,Sat,WE,10:00-20:00 Sat/Sun,ADNOC,Dubai,Standard,LOCATOR draw - Dubai (paired with AutoPro/Emarat catchments),P4 station locator,enquiry+observe,winter_break
+V26,2026-12-19,Sat,WE,10:00-20:00 Sat/Sun,ADNOC,Sharjah,Standard,LOCATOR draw - Sharjah (paired with Maliha Rd / Muwafjah),P4 station locator,enquiry+observe,winter_break
+V27,2026-12-19,Sat,WE,10:00-20:00 Sat/Sun,ENOC AutoPro,Dubai,AutoPro,AutoPro Al Mizhar 1 (Aswaq),PUBLIC: dubizzle AutoPro guide,enquiry+observe,winter_break
+V28,2026-12-21,Mon,WD_offpeak,10:00-15:00,ENOC AutoPro,Dubai,AutoPro,AutoPro Dubai Academic City,PUBLIC: dubizzle AutoPro guide,enquiry+observe,winter_break
+V29,2026-12-21,Mon,WD_peak,07:00-09:00 or 17:00-21:00,ENOC AutoPro,Sharjah,AutoPro,AutoPro Maliha Road,PUBLIC: Michelin dealer locator,enquiry+observe,winter_break
+V30,2026-12-21,Mon,WD_peak,07:00-09:00 or 17:00-21:00,Emarat Lube Express,Northern Emirates,Lube Express,Emarat Fujairah (pick from Emarat locator),emarat.ae locator,enquiry+observe,winter_break
+V31,2026-12-22,Tue,WD_offpeak,10:00-15:00,ADNOC,Dubai,Standard,LOCATOR draw - Dubai (paired with AutoPro/Emarat catchments),P4 station locator,wash,winter_break
+V32,2026-12-22,Tue,WD_peak,07:00-09:00 or 17:00-21:00,ADNOC,Northern Emirates,Standard,LOCATOR draw - Ras Al Khaimah,P4 station locator,enquiry+observe,winter_break
+V33,2026-12-23,Wed,WD_offpeak,10:00-15:00,ADNOC,Abu Dhabi,Standard,LOCATOR draw - Abu Dhabi mainland (Khalifa City/MBZ/Shakhbout),P4 station locator,enquiry+observe,winter_break
+V34,2026-12-24,Thu,WD_offpeak,10:00-15:00,ADNOC,Sharjah,Standard,LOCATOR draw - Sharjah (paired with Maliha Rd / Muwafjah),P4 station locator,enquiry+observe,winter_break
+V35,2026-12-26,Sat,WE,10:00-20:00 Sat/Sun,ADNOC,Abu Dhabi,The Hub,The Hub by ADNOC - Shawamekh,"PUBLIC: WAM/Gulf Business, 21-24 Nov 2025",oil_change_if_due,winter_break
+V36,2026-12-26,Sat,WE,10:00-20:00 Sat/Sun,ADNOC,Abu Dhabi,Autoserv,"Autoserv Sea Palace (Al Masaood-operated, VIC)",PUBLIC: ADNOC Dist release 2018,enquiry+observe,winter_break
+V37,2026-12-26,Sat,WE,10:00-20:00 Sat/Sun,ADNOC,Abu Dhabi,Standard,LOCATOR draw - Abu Dhabi island,P4 station locator,enquiry+observe,winter_break
+V38,2026-12-27,Sun,WE,10:00-20:00 Sat/Sun,ADNOC,Northern Emirates,Standard,LOCATOR draw - Ajman,P4 station locator,enquiry+observe,winter_break

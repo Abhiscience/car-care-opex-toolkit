@@ -1,0 +1,34 @@
+=== 1. Bill per car, AED (oil + filter AED 30 + AED 25 service; markup x1.1) ===
+Grade                           4 L sump    5 L sump  6.5 L sump
+Silver 10W40 (5k km)                 134         156         188
+Silver+Eco 5W30 (10k km)             167         198         244
+Gold 5W40 (15k km)                   208         250         313
+Gold 0W40 (20k km)                   286         350         445
+
+=== 2. Base-case breakdown (matches the simulator page) ===
+  Oil, first 4 L pack              AED  127.9   59%  PUBLIC price x ASSUMED grade mix
+  Extra litres (5 L+ engines)      AED   23.8   11%  PUBLIC price x ASSUMED engine mix
+  Oil filter                       AED   30.0   14%  ASSUMPTION AED 20-45
+  Service charge                   AED   25.0   11%  PUBLIC (ADNOC)
+  Engine flush (attach-weighted)   AED   12.0    5%  PUBLIC AED 239 x ASSUMED 2-10% attach
+  Total bill                       AED  218.7
+  Core ticket (excl. flush) = AED 206.7 -> used as kaizen_sim.py lube ticket
+  Share of the bill priced from ADNOC's published card: 86%
+
+  Average bill by grade:
+    Silver 10W40 (5k km)         jobs  25%  AED   149
+    Silver+Eco 5W30 (10k km)     jobs  35%  AED   188
+    Gold 5W40 (15k km)           jobs  30%  AED   236
+    Gold 0W40 (20k km)           jobs  10%  AED   329
+
+=== 3. Monte Carlo, 20,000 draws over all ranges ===
+  Oil, first 4 L pack              mean   128  P10   124  P90   132   57%
+  Extra litres (5 L+ engines)      mean    24  P10    22  P90    28   11%
+  Oil filter                       mean    32  P10    25  P90    39   14%
+  Service charge                   mean    25  P10    25  P90    25   11%
+  Engine flush (attach-weighted)   mean    14  P10     8  P90    19    6%
+  Total bill: P10 AED 213 | P50 222 | P90 233
+  Core ticket: P10 AED 201 | P50 209 | P90 218
+  Single-car extremes: AED 124 (Silver, 4 L, cheap filter) to AED 728 (Gold 0W40, 6.5 L, with flush)
+
+So what: oil is ~2/3 of the bill; grade mix (Silver -> Gold) moves revenue per car more than any add-on.

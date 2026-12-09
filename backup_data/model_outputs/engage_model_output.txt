@@ -1,0 +1,13 @@
+Non-fuel txns/yr ~53.7 m; car wash+lube txns/yr ~6.0-7.9 m (derived)
+1.9% -> 10% growth = +4.35 m extra transactions/yr; car care alone would have to grow 55%-72%
+Company target 'double NFR transactions by 2030' (WAM, May 2026) = 14.9% a year over 5 years
+
+Engage-driven car care (per year)  P10 / P50 / P90
+ extra lube jobs (k)  [42.03 62.51 91.17]
+ extra washes (k)     [316.6  498.34 765.95]
+ extra txns (m)       [0.38 0.56 0.83]
+ revenue AED m        [22.75 31.75 44.09]
+ GP AED m             [11.82 16.64 23.27]
+ + car-care ad GP AED m [2.66 3.69 4.68] (Engage avg ~AED 18 m GP/yr total)
+ NFR txn growth added (pp) [0.7  1.05 1.55]
+ still to find for 10% (m txns) [3.52 3.79 3.98]

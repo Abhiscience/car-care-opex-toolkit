@@ -1,0 +1,15 @@
+kpi_id,kpi,definition,formula,unit,better,target,amber_limit,area,owner,frequency,source_in_role
+jobs_day,Lube jobs per site a day,Lube jobs served per site per calendar day,lube_jobs / days / sites,jobs,higher,14.0,12.5,Productivity,Site operations manager,Daily,POS / job cards
+conversion,Fuel visits converted to lube,Share of fuel visits at lube sites that become a lube job,lube_jobs / fuel_visits,%,higher,1.4,1.2,Customer experience,Rewards & digital,Weekly,POS + fuel transactions
+util,Bay utilisation,Share of open bay hours with a car in the bay,busy_hours / bay_hours,%,higher,50.0,40.0,Productivity,Site operations manager,Daily,Job card start/end times
+cycle,Job cycle time,Average minutes from car in bay to handover,sum(cycle x jobs) / jobs,min,lower,25.0,28.0,Process,Technical training lead,Daily,Job card timestamps
+walkoff,Drivers lost to the queue,"Share of drivers who arrive, see the queue and leave",walkoffs / (lube_jobs + walkoffs),%,lower,20.0,27.0,Customer experience,Site operations manager,Weekly,Bay camera count / mystery shop
+attach,Add-on attach rate,Share of lube jobs with at least one add-on sale,attach_jobs / lube_jobs,%,higher,25.0,18.0,Profitability,Car care category manager,Weekly,POS line items
+ticket,Lube ticket,"Average lube bill (oil + filter + service), excl. add-ons",lube revenue / lube_jobs,AED,higher,210.0,200.0,Profitability,Car care category manager,Monthly,POS
+gp,Gross profit per site,"Monthly gross profit per lube site from lube jobs and add-ons, less comeback cost",sum(gp_aed) / sites / 1000,AED k,higher,52.0,47.0,Profitability,Head of car care,Monthly,Finance P&L
+nps,Net Promoter Score,"Promoters minus detractors, post-visit survey",jobs-weighted NPS,pts,higher,50.0,42.0,Customer experience,Customer experience lead,Weekly,Post-visit survey
+complaints,"Complaints per 1,000 jobs","Logged complaints per 1,000 lube jobs",complaints / lube_jobs x 1000,per 1k,lower,5.0,7.0,Customer experience,Customer experience lead,Weekly,CRM / call centre
+comeback,Comeback rate,"Share of jobs redone within 30 days (leak, level, wrong oil)",comebacks / lube_jobs,%,lower,1.0,2.0,Service quality,Quality / HSE,Monthly,Job cards + CRM
+audit,Site audit score,Weighted score on the site audit checklist,average audit_score,%,higher,85.0,80.0,Audit & compliance,OpEx manager,Monthly,Audit tool
+closure,Audit findings closed on time,Share of audit findings closed by the due date,findings_closed_ontime / findings_raised,%,higher,90.0,80.0,Audit & compliance,Site operations manager,Monthly,Audit tool
+hse,HSE incidents,Recordable HSE incidents at lube bays,sum(hse_incidents),count,lower,0.0,2.0,HSE,Quality / HSE,Monthly,HSE system

@@ -1,0 +1,24 @@
+figure,value,source,date,used_in
+NFR gross profit 9M 2026,AED 797 m (+12.5%),ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,"adnoc_carcare_model.py, Scenario Simulator, risk model"
+NFR revenue 9M 2026,AED 1417 m (margin 56.2%),ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,"adnoc_carcare_model.py, Scenario Simulator"
+NFR gross profit Q4 2025,AED 276 m,ADNOC Distribution Q4/FY 2025 MD&A,2026-02-03,LTM NFR GP denominator AED 1073 m
+GCC c-store (Oasis) GP 9M 2026,AED 306 m,ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,adnoc_carcare_model.py
+UAE non-fuel transactions 9M 2026,40.3 m (+1.9%),ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,"adnoc_carcare_model.py, risk register"
+UAE average basket,AED 22.7,ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,adnoc_carcare_model.py
+EBITDA / underlying EBITDA / net profit 9M 2026,"AED 4103 / 3467 / 2904 m",ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,adnoc_carcare_model.py
+Inventory gains 9M,AED 234 m (9M25) -> 762 m (9M26),ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,adnoc_carcare_model.py
+Stations UAE / KSA / Egypt,570 / 264 / 247,ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,adnoc_carcare_model.py
+ADNOC Rewards members,2.90 m (+14.8%),ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,"Kaizen K8, risk register"
+Vehicle inspection fresh tests 9M 2026,"1,047k at 37 centres",ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,risk model (VIC funnel)
+Car wash tunnels / Fix Mate outlets,8 / 4,ADNOC Distribution Q3/9M 2026 MD&A and presentation,2026-11-09,"adnoc_carcare_model.py, risk register"
+EV charge points / The Hub sites / Americana QSRs,433 / 8 / 14 open,ADNOC Distribution Q3/9M 2026 MD&A,2026-11-09,risk register
+Lube bays,184,Nissan Middle East x ADNOC Distribution MoU release (Al Bawaba),2026-05-01,"all models, both simulators"
+Technicians to upskill,600+,Nissan Middle East x ADNOC Distribution MoU release,2026-05-01,risk model
+Lube price card,"Voyager AED 79/112/153/231 per 4 L, AED 25 service, AED 239 flush",adnocdistribution.ae car care lube-change page,2026-11 (accessed),"ticket_model.py, Kaizen simulator (ticket AED 207)"
+UAE vehicle parc,4.56 m,Salik via Khaleej Times,2025-06,"adnoc_carcare_model.py, risk model"
+UAE new car sales 2025,"335,772",Best Selling Cars Blog,FY2025,adnoc_carcare_model.py
+Brand share Toyota / Nissan,24.4% / 14.1% (2025); 20.9% / 12.9% (9M 2026),Best Selling Cars Blog; ZigWheels,2026-11,"adnoc_carcare_model.py, risk register"
+UAE automotive aftermarket,USD 7.3 bn,IMARC,2024,adnoc_carcare_model.py
+AutoPro transactions and services,"+18% transactions 2024, car wash +10% H1 2025",ENOC AutoPro release,2025-10,risk register (competitor response)
+Note,"Every other input is an [ASSUMPTION] with a low/base/high range, tagged in the code",-,-,-
+Note,Scorecard data (sites_monthly.csv) is SYNTHETIC sample data from make_sample.py - not ADNOC data,-,-,-

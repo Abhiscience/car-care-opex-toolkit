@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3G + Kaizen Bay Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics-desk OpEx tool for a C-suite panel; sober, exact, every input tagged
+   IDEA: a gemba stopwatch sheet that turns into a future-state value stream map
+   PICTURE: two stacked timelines of the lube job (now vs after kaizen) beside the live GP answer
+   COLOUR and TYPE: same family as the Scenario Simulator: pink ground, ink, teal = value, claret = waste; Libre Franklin
+   LAYOUT: answer + VSM first; 3G sheet, kaizen cards, day chart, assumptions, 30-60-90 table below */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f2,#261d19);--ink:light-dark(#1a1817,#f3ebe7);
+--ink2:light-dark(#5a4f4b,#b9aca6);--rule:light-dark(#e9c9bf,#3d302b);
+--teal:light-dark(#0d7680,#3fb3bc);--claret:light-dark(#990f3d,#e0567f);--sand:light-dark(#c9a227,#d9b54a);--grey:light-dark(#b9a8a2,#6d5f59)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.band+.band{padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:22px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 10px;max-width:72ch}.sub{color:var(--ink2)}.note{font-size:13px;color:var(--ink2)}
+.tag{font-size:13px;font-weight:600;white-space:nowrap}.pub{color:var(--teal)}.ass{color:var(--claret)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:18px}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.big{font-weight:800;font-size:clamp(38px,4.6vw,60px);line-height:1;white-space:nowrap}
+.vsm{display:grid;gap:14px;margin-top:8px}
+.vrow .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;margin-bottom:4px}
+.vbar{display:flex;height:44px;border-radius:6px;overflow:hidden;background:var(--rule)}
+.vbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;border-right:2px solid var(--card);transition:flex-basis .3s;overflow:hidden;white-space:nowrap}
+.VA{background:var(--teal)}.NNVA{background:var(--sand)}.NVA{background:var(--claret)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin-top:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink2)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--teal);font-weight:600}.dn{color:var(--claret);font-weight:600}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.g3 h3{margin:0 0 4px;font-size:18px;font-weight:800}.g3 .jp{font-size:13px;color:var(--ink2);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:14px}
+.sl{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
+.sl .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sl label{font-weight:600;font-size:15px}.sl output{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sl input{width:100%;height:40px;accent-color:var(--teal);margin:0}
+.sl .why{font-size:13px;color:var(--ink2)}
+.kz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.k{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;cursor:pointer}
+.k input{width:24px;height:24px;accent-color:var(--teal);margin:2px 0 0}
+.k b{display:block;font-size:15px}.k span{display:block;font-size:13px;color:var(--ink2)}
+.k .w{color:var(--claret);font-weight:600}
+.k:has(input[type=checkbox]:not(:checked)){opacity:.6}
+.k .st{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--ink)}
+.k .ev{font-size:12px;color:var(--ink2);margin-top:4px}.k .adl{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:8px}.k .adl output{font-weight:800}
+.k input.adr{width:100%;height:36px;accent-color:var(--claret);margin:0}.k{cursor:default}.k>input{cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible,.k:focus-within{outline:3px solid var(--sand);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:960px){.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.fig{position:relative;min-height:300px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.wf{display:grid;gap:8px;margin-top:12px}
+.wr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px}
+.wr .t{position:relative;height:22px}.wr .t div{position:absolute;top:0;bottom:0;background:var(--teal);border-radius:3px;transition:left .3s,width .3s}
+.wr.tot .t div{background:var(--ink)}.wr.tot{font-weight:800;border-top:1px solid var(--rule);padding-top:8px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk0{background:var(--teal)}.tk1{background:#3a9aa3}.tk2{background:var(--claret)}.tk3{background:var(--sand)}.tk4{background:var(--grey)}
+#k8svg .sl-t{font-size:15px}#k8svg .sl-s{font-size:14px}#k8svg .sl-h{font-size:17px}
+.pbh{font-size:16px;font-weight:800;margin:14px 0 4px}.pbl{margin:0;padding-left:20px}.pbl li{margin-bottom:4px}
+#pbtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sc-g{fill:var(--bg);stroke:var(--grey)}.sc-c{fill:light-dark(#f6cdd8,#4a1a28);stroke:var(--claret)}.sc-t{fill:light-dark(#cde9eb,#123c40);stroke:var(--teal)}
+.sl-t{font:600 12px "Libre Franklin",sans-serif;fill:var(--ink)}.sl-s{font:400 13px "Libre Franklin",sans-serif;fill:var(--ink2)}.sl-h{font:800 14px "Libre Franklin",sans-serif;fill:var(--ink)}
+.foot{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.vbar div,.wr .t div{transition:none}}
+@media(max-width:520px){.wr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.4em;font-size:13px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1 id="headline">A gemba-led Kaizen programme on the lube bays could add about AED 34 m of gross profit a year</h1>
+  <p class="sub">Discrete-event simulation of a single-bay ADNOC Distribution lube site (184 public bays across “over 200” lube stations), scaled to the network. Average bay use is under 45%, yet more than 1 in 4 drivers who arrive leave without being served, mostly at the evening peak. Kaizen shortens the job and smooths the peak, so more of them are served. Each fix is credited only for the gap ADNOC has not already closed, based on public evidence. Model v3 (Q3/9M 2026 data). Toggle any kaizen or change any assumption and the simulation reruns.</p>
+  <div class="hero">
+    <div class="card">
+      <h2>Value stream of one lube job, in minutes</h2>
+      <div class="vsm" id="vsm"></div>
+      <div class="key"><span><i class="VA"></i>Value-adding</span><span><i class="NNVA"></i>Necessary, not value-adding</span><span><i class="NVA"></i>Waste</span></div>
+      <p class="note" style="margin-top:8px">Benchmark: US quick-lube leader Valvoline advertises a stay-in-your-car oil change in about 15 minutes <span class="tag pub">[PUBLIC: vioc.com, 2025]</span>.</p>
+    </div>
+    <aside class="card" aria-live="polite">
+      <div class="note">Gross profit uplift, AED per year, network of 184 bays</div>
+      <div class="big" id="gp">—</div>
+      <p class="note" id="gpsub" style="margin-top:6px"></p>
+      <table id="kpi"></table>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>3G: go and see before you fix</h2>
+  <p class="sub">Gemba, Gembutsu, Genjitsu: the real place, the real thing, the real facts. Each can be done from the forecourt as a customer, with no internal data, and it feeds the mystery-shop programme.</p>
+  <div class="g3">
+    <div class="card"><h3>Gemba</h3><div class="jp">現場 · the real place</div><p>Stand at 6 sites (2 Abu Dhabi, 2 Dubai, 1 Sharjah, 1 Al Ain) in two windows: weekday 10:00–12:00 and Thu–Fri 17:00–21:00. Peak is where the losses are.</p></div>
+    <div class="card"><h3>Gembutsu</h3><div class="jp">現物 · the real thing</div><p>Follow 30 cars per site through the bay. Stopwatch the 8 steps below, note where the technician walks, waits or rekeys data. Photograph the bay layout and the price board.</p></div>
+    <div class="card"><h3>Genjitsu</h3><div class="jp">現実 · the real facts</div><p>Count drivers who look at the queue and leave. Read Google Maps reviews for "wait", "slow", "upsell". Check Google "Popular times" for the hourly demand curve used here.</p></div>
+  </div>
+  <p class="sub" style="margin-top:18px"><b>Stopwatch sheet: a site not yet doing each practice.</b> These are starting assumptions. The network current state above blends them with the “already in place” shares below. If you enter network-average times measured at the gemba walk, set those shares to 0 so nothing is counted twice.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Kaizen: eight fixes, credited only for the gap ADNOC has not closed</h2>
+    <p class="sub">Each card names the waste it removes (TIMWOODS), what public sources show ADNOC already does, and an <b>already in place</b> share. The model credits each fix only with (1 − already in place) of its full effect. Untick a fix to see what it is worth (K8 converts fuel visits; see its before-and-after below); replace the shares with what the gemba walk finds.</p>
+    <div class="kz" id="kz"></div>
+    <div class="presets"><button id="allon" type="button">All kaizens on</button><button id="alloff" type="button">All off</button><button id="flow" type="button">Flow only (K1–K4)</button></div>
+  </div>
+  <div class="card">
+    <h2>Where the AED comes from</h2>
+    <p class="sub">Gross profit added by each active kaizen, applied in order. Flow fixes (K1–K4) free bay time; K5 and K7 then fill it.</p>
+    <div class="wf" id="wf"></div>
+  </div>
+</div></section>
+
+<section class="band" id="playbook"><div class="wrap">
+  <h2>Kaizen playbook: what each fix looks like on the forecourt</h2>
+  <p class="sub">Pick a fix to see the job today and after the change, how it works, what to check on the first gemba walk, what it is worth on its own, and the first 90 days.</p>
+  <div class="presets" id="pbtabs" role="group" aria-label="Choose a kaizen"></div>
+  <div class="card" style="margin-top:12px">
+    <h3 id="pbtitle" style="font-size:20px;font-weight:800;margin:0 0 2px"></h3>
+    <div class="note" id="pbwaste"></div>
+    <div class="fig" style="min-height:0;margin-top:10px"><svg id="pbsvg" viewBox="0 0 680 260" role="img" style="position:static;width:100%;max-width:860px;height:auto;display:block"></svg></div>
+    <div class="two" style="margin-top:8px">
+      <div><h3 class="pbh">How it works</h3><ul id="pbhow" class="pbl"></ul>
+        <h3 class="pbh">Check on the first gemba walk</h3><p id="pbcheck"></p>
+        <h3 class="pbh">Already in place (public evidence)</h3><p id="pbev" class="note" style="font-size:14px"></p></div>
+      <div><h3 class="pbh" id="pbvalh">Worth on its own, AED m GP a year</h3><table id="pbval"></table><p class="note" id="pbdelta" style="margin-top:8px"></p>
+        <h3 class="pbh">What I would do in the role</h3><table class="stack" id="pbplan"></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="k8"><div class="wrap">
+  <h2 id="k8title">K8 before and after: turning a fuel stop into a lube job</h2>
+  <p class="sub">About 1,005 fuel visits a station a day [PUBLIC-derived: 156.4 m UAE fuel transactions, 9M 2026, 570 stations], but only about 1.3% become a lube job at a lube site. K8 has two routes. <b>Known cars</b>: Fill &amp; Go plate recognition or the app prompts drivers whose service is due, only when the bay is free. <b>New cars</b>: the camera (or the attendant’s handheld OCR where there is no Fill &amp; Go) spots an unknown plate, the screen offers a free 2-minute check, the driver opts in, and the attendant checks the oil’s colour and viscosity on the dipstick in front of the customer, plus the service sticker km. A flagged car goes into the bay now if it is free, or books an off-peak slot.</p>
+  <div class="presets" role="group" aria-label="Before or after"><button type="button" id="k8b">Before</button><button type="button" id="k8a">After: known car</button><button type="button" id="k8n">After: new car</button></div>
+  <div class="two" style="margin-top:12px">
+    <div class="card"><div class="fig" style="min-height:0"><svg id="k8svg" viewBox="0 0 680 320" role="img" aria-label="Forecourt with fuel pumps, a screen and the lube bay" style="position:static;width:100%;height:auto;display:block"></svg></div>
+      <table id="k8kpi" style="margin-top:10px"></table></div>
+    <div>
+      <div class="sl"><div class="top"><label for="k8c">Known cars: extra fuel visits converted by the prompt</label><output id="k8co"></output></div><input type="range" id="k8c" min="0" max="0.75" step="0.05" value="0.25"><div class="why"><span class="tag ass">[ASSUMPTION]</span> low 0.1 · base 0.25 · high 0.5 pp of fuel visits at lube sites. Verify: pilot vs control sites.</div></div>
+      <div class="sl" style="margin-top:12px"><div class="top"><label for="k8g">Prompt only when a bay is free</label><input type="checkbox" id="k8g" checked style="width:24px;height:24px;accent-color:var(--teal)"></div><div class="why">On: prompted drivers only come when the bay is idle. Off: they join the queue like walk-ins, including at the evening peak.</div></div>
+      <div class="card" style="margin-top:12px"><h3 class="pbh" style="margin-top:0">Lube jobs served per hour, per site</h3><div class="fig" style="min-height:220px"><svg id="k8hr" role="img" aria-label="Lube jobs by hour before and after K8"></svg></div>
+      <div class="key"><span><i style="background:var(--grey)"></i>Before</span><span><i style="background:var(--teal)"></i>After K8</span></div></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div><h3 class="pbh" style="margin-top:0">New-car funnel</h3><div class="steps" id="k8f" style="margin-top:6px"></div></div>
+    <div class="card"><h3 class="pbh" style="margin-top:0">Impact for ADNOC, a year (K8 on its own)</h3><table id="k8imp"></table>
+      <div class="presets"><button class="go" type="button" id="k8mc">Run 60-scenario range</button></div><p class="note" id="k8mco"></p>
+      <h3 class="pbh">Guardrails</h3><ul class="pbl" style="font-size:14px">
+      <li><b>Consent:</b> an unknown plate is held only for the visit. It is saved, and reminders sent, only after the driver opts in (UAE PDPL, Federal Decree-Law 45/2021: consent is the default basis; marketing needs consent).</li>
+      <li><b>Safety:</b> bonnet up only with the engine off and the nozzle out, ideally at the side bay after fuelling; gloves for a hot engine; nothing under the car on the forecourt.</li>
+      <li><b>How the card is filled:</b> sticker or dashboard km vs odometer (photo, read by the app) and the oil level decide red / amber / green. The white-card drop (graded against a printed colour scale) and a feel-and-flow viscosity check are shown as evidence, never the sole reason. If there is no sticker, ask the driver or use the last ADNOC receipt.</li>
+      <li><b>Trust:</b> show the dipstick drop on a white card and the sticker photo; fixed menu prices; no pressure.</li>
+      <li><b>Peak:</b> offer the check only when the attendant is free and the pump queue is short.</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:10px">K8 is run on its own here against today’s network (other fixes at their “already in place” shares), so the effect is K8’s alone. In the full programme above, K1–K4 free more bay time and K8 converts more.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div class="card">
+    <h2 id="daytitle">Drivers lost to the queue, by hour, per site</h2>
+    <p class="sub">Average number who arrive, see the queue and leave. Current state against the selected kaizens.</p>
+    <div class="fig"><svg id="day" role="img" aria-label="Lost customers by hour, current versus future"></svg></div>
+    <div class="key"><span><i style="background:var(--claret)"></i>Current</span><span><i style="background:var(--teal)"></i>With kaizens</span></div>
+  </div>
+  <div class="card">
+    <h2>How sure is the answer?</h2>
+    <p class="sub">Full-kaizen uplift when demand and customer patience move across their ranges, other inputs as set.</p>
+    <button class="go" id="sens" type="button">Run 9 scenarios</button>
+    <div id="senst" style="margin-top:12px"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="tktitle">What a customer pays per lube change</h2>
+  <p class="sub">Built from ADNOC’s published price card. Move the oil and engine mix, filter price or flush attach; the bill and its split update. About 86% of the bill is priced from published figures; the filter is the main unknown.</p>
+  <div class="two" style="margin-top:14px">
+    <div class="card">
+      <div class="note">Average bill per lube change</div>
+      <div class="big" id="tkbig">—</div>
+      <div class="vbar" id="tkbar" style="margin-top:14px"></div>
+      <table id="tktab" style="margin-top:12px"></table>
+      <h3 style="font-size:17px;margin:18px 0 4px">Average bill by oil grade</h3>
+      <table id="tkgrade"></table>
+      <div class="presets"><button class="go" id="tkuse" type="button"></button></div>
+      <p class="note">Sets the simulator’s lube ticket to the core bill (oil + filter + service). The flush sits with add-ons.</p>
+    </div>
+    <div class="steps" id="tkin" style="margin-top:0;align-content:start"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Assumptions</h2>
+  <div class="steps" id="asm"></div>
+  <p class="note" style="margin-top:12px"><span class="tag pub">[PUBLIC]</span> Lube price card: Voyager Silver 10W40 AED 79, Silver+Eco 5W30 AED 112, Gold 5W40 AED 153, Gold 0W40 AED 231 (per 4 L), engine flush AED 239, service charge AED 25 (adnocdistribution.ae/en/lube-change-services, read 27 Nov 2026). Oil change every 7,000–20,000 km by vehicle (ADNOC lube-change page), which supports the 1.5–2.5 changes a year used for retention. 184 lube bays: Nissan Middle East × ADNOC Distribution MoU release, 1 May 2026. LTM non-fuel retail gross profit AED 1,073 m: Q3 2026 MD&amp;A (9M AED 797 m, 9 Nov 2026) + FY25 MD&amp;A (Q4 AED 276 m). Public 9M 2026 NFR gross margin 56.2% anchors the margin range; car care margin is not disclosed.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What I would do in the role: Kaizen roadmap with PDCA</h2>
+  <p class="sub">Pilot at 2 sites, prove with a control site, then spread. AED range = the kaizen on its own at low (14) and high (24) daily demand.</p>
+  <table class="stack" id="road"><thead><tr><th>Kaizen</th><th>Owner</th><th>KPI → target</th><th class="n">AED m GP/yr</th><th>Effort · risk</th><th>30 · 60 · 90 days</th></tr></thead><tbody></tbody></table>
+  <p class="note" style="margin-top:12px">Sustain: daily cycle-time and balk counts on an SPC chart per pilot bay; a point outside the control limits triggers a 5-why at the next shift huddle. Benefits tracked monthly against the control site.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How the simulation works</h2>
+  <table class="stack"><thead><tr><th>Step</th><th>Method</th></tr></thead><tbody>
+    <tr><td>Arrivals</td><td>Poisson arrivals each hour, 06:00–22:00, shaped by the hourly profile. K7 moves 25% of the peak to quieter hours and adds returning customers (new-customer share × retention lift × oil changes a year).</td></tr>
+    <tr><td>Service</td><td>Job time = sum of the 8 steps, each drawn from a triangular distribution (0.85×, 1×, 1.5× the median). Add-on sales add 6 min; a comeback adds 20 min of rework.</td></tr>
+    <tr><td>Queue</td><td>FIFO across the site's bays. A driver who finds every bay busy estimates the wait as the time left on the job in progress plus cars ahead × job time ÷ bays, and leaves if it beats their patience (exponential). Booked drivers wait.</td></tr>
+    <tr><td>Money</td><td>Revenue = served × lube ticket + add-ons × add-on ticket. GP = revenue × margin − comebacks × AED 150. Per site-day × (184 ÷ bays per site) sites × 365.</td></tr>
+    <tr><td>Runs</td><td>400 simulated days per scenario with a fixed seed, so results repeat; the same code runs in Python (kaizen_sim.py) and gives identical numbers.</td></tr>
+  </tbody></table>
+  <p class="note" style="margin-top:10px">Not counted: NPS lift from shorter waits, car wash, tyres and batteries beyond the add-on, B2B fleets and OEM-partner volumes. Labour cost of a second technician at peak (K3) and capex are not netted off.</p>
+  <p class="foot">Outside-in estimates by a candidate; to be validated by the gemba walk and mystery-shop baseline.</p>
+  <p class="note">Prepared by Abhinav Sharma from public information only. Not affiliated with or endorsed by ADNOC Distribution.</p>
+</div></section>
+
+<script>
+{
+/*MODEL*/
+const BAYS_NET=184,NFR=1073,OPEN_H=16;
+const PROFILE=[2,4,5,6,6,6,5,5,5,6,8,10,11,10,7,4];
+const STEPS=[["Check-in, key & mileage",4,"NVA","Rekeying vehicle data"],["Drive-in, position, lift",3,"NNVA","Positioning"],["Fetch oil & filter",3,"NVA","Walk to store"],["Drain & change filter",8,"VA","Core work"],["Refill & top-ups",4,"VA","Core work"],["Inspection & advice",3,"VA","Find needs"],["Final QC & service reset",2,"NNVA","Check"],["Pay at cashier & handover",3,"NVA","Walk & wait"]];
+const KZ={
+ K1:["5S + pre-kitted oil/filter by model",{2:0.5},{},"Motion, transport"],
+ K2:["Digital check-in (Rewards app / plate read)",{0:1.5},{},"Over-processing"],
+ K3:["Pit-and-top choreography, 2 techs in parallel",{4:2.5,5:1.5},{},"Waiting"],
+ K4:["Pay-at-bay handheld POS",{7:1},{},"Motion, waiting"],
+ K5:["Standard digital 10-point check with photos",{},{attach:0.08},"Unused talent"],
+ K6:["Poka-yoke QC checklist (plug torque, level, cap)",{},{comeback:0.005},"Defects"],
+ K7:["Booking slots + Rewards service reminders",{},{booked:0.25,flatten:0.25,ret:0.08},"Waiting at peak"],
+ K8:["Lube prompt + first-visit oil check at the pump",{},{conv:0.0025},"Unused touchpoint"]};
+const OFFPEAK=PROFILE.map((w,i)=>[w,i]).filter(([w])=>w<=PROFILE.reduce((a,b)=>a+b,0)/PROFILE.length).map(([,i])=>i);
+function k8streams(p,conv,inc){const offer=p.k8_fg_cov*p.k8_offer_fg+(1-p.k8_fg_cov)*p.k8_offer_hh,checks=p.fuel_site*(1-p.k8_known)*offer*p.k8_accept,flagged=checks*p.k8_flag;
+ return{extra:(p.fuel_site*conv+flagged*p.k8_now)*inc,extra_book:flagged*p.k8_book*inc,k8_checks:checks*inc,k8_att_min:checks*inc*(p.k8_fg_cov*p.k8_min_fg+(1-p.k8_fg_cov)*p.k8_min_hh)}}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function tri(u,a,c,b){const F=(c-a)/(b-a);return u<F?a+Math.sqrt(u*(b-a)*(c-a)):b-Math.sqrt((1-u)*(b-a)*(b-c))}
+function pois(l,r){const L=Math.exp(-l);let k=0,p=1;while(true){k++;p*=r();if(p<=L)return k-1}}
+const ADOPT={
+ K1:[[0,.25,.5],'Unknown','Nothing public; shop-floor practice. Check at gemba: does the tech walk to a store for oil?'],
+ K2:[[0,.15,.4],'Exists for fuel','Fill & Go plate recognition at 13 stations, national rollout planned end-2024 (Gulf Business); Magnati terminals read plates. Not seen at the lube bay.'],
+ K3:[[0,.2,.5],'Unknown','Nothing public. Check at gemba: one or two technicians per car at peak?'],
+ K4:[[.2,.4,.7],'Partly done','ADNOC Wallet pays by Emirates ID, RFID tag or phone (App Store listing). Check: pay at the bay or walk to the cashier?'],
+ K5:[[.3,.5,.7],'Partly done','Free 12-point check and computer diagnosis with every lube change (ADNOC lube-change page). Photo report not seen.'],
+ K6:[[.1,.3,.6],'Coming via Nissan','Nissan Middle East MoU to certify 184 bays to OEM standards (1 May 2026).'],
+ K8:[[0,.1,.25],'Built for shop & wash, not lube','Fill & Go recognises registered cars and shows Oasis offers on forecourt screens (Khaleej Times, Gulf News 2023). Fuel-to-wash offers exist (4th wash free, FLEX receipt discount). No lube prompt seen.'],
+ K7:[[0,.15,.3],'Started for car wash','Targeted re-engagement campaigns for car wash (Q3 2026 presentation). App finds lube workshops; no lube booking listed.']};
+function build(B,steps0,on,ad){const a={},L={};for(const k in KZ){a[k]=ad&&ad[k]!=null?ad[k]:ADOPT[k][0][1];L[k]=on.includes(k)?1:a[k]}
+ const p={...B,extra:0,extra_book:0},st=steps0.slice();
+ for(const k in KZ){const[,ov,fx]=KZ[k],lv=L[k],inc=lv-a[k];
+  for(const i in ov){const t=Math.min(st[i],ov[i]);st[i]=st[i]-(st[i]-t)*lv}
+  if('attach' in fx)p.attach=B.attach+fx.attach*inc;
+  if('comeback' in fx)p.comeback=B.comeback-(B.comeback-fx.comeback)*inc;
+  if('booked' in fx){p.booked=fx.booked*lv;p.flatten=fx.flatten*lv;p.ret=fx.ret*inc}
+  if('conv' in fx)Object.assign(p,k8streams(p,fx.conv,inc))}
+ p.steps=st;return p}
+function simDay(p,r,r2){const W=PROFILE.reduce((a,b)=>a+b,0),mp=W/PROFILE.length,prof=PROFILE.map(w=>(1-p.flatten)*w+p.flatten*mp);
+ const D=p.demand*(1+p.newc*p.ret*p.chg);let arr=[],prm=[];
+ for(let h=0;h<OPEN_H;h++){const n=pois(D*prof[h]/W,r);for(let i=0;i<n;i++){arr.push(h*60+r()*60);prm.push(0)}}
+ if(p.extra>0){const n=pois(p.extra,r2);for(let i=0;i<n;i++){arr.push(r2()*OPEN_H*60);prm.push(1)}}
+ if(p.extra_book>0){const n=pois(p.extra_book,r2);for(let i=0;i<n;i++){const hh=OFFPEAK[Math.min(OFFPEAK.length-1,Math.floor(r2()*OFFPEAK.length))];arr.push(hh*60+r2()*60);prm.push(2)}}
+ const ord=arr.map((_,i)=>i).sort((x,y)=>arr[x]-arr[y]);arr=ord.map(i=>arr[i]);prm=ord.map(i=>prm[i]);
+ const ms=p.steps.reduce((a,b)=>a+b,0)+p.attach*p.addon_min+p.comeback*p.cb_min,bays=p.bays,free=new Array(bays).fill(0),starts=[];
+ const o={arrivals:arr.length,served:0,balked:0,attached:0,comebacks:0,busy:0,wait:0,wait10:0,prompted:0,bh:new Array(OPEN_H).fill(0),sh:new Array(OPEN_H).fill(0)};
+ for(let x=0;x<arr.length;x++){const a=arr[x],pr=prm[x],q=pr?r2:r;const pat=-p.patience*Math.log(1-q());let svc=0;for(const m of p.steps)svc+=tri(q(),0.85*m,m,1.5*m);
+  const att=q()<p.attach,cb=q()<p.comeback,bk=q()<p.booked||pr===2;if(att)svc+=p.addon_min;if(cb)svc+=p.cb_min;
+  let j=0;for(let i=1;i<bays;i++)if(free[i]<free[j])j=i;let st;
+  if(pr===1&&p.k8gate&&free[j]>a){o.arrivals--;continue}
+  if(free[j]<=a)st=a;else{let nq=0;for(const s of starts)if(s>a)nq++;if(!bk&&(free[j]-a)+nq*ms/bays>pat){o.balked++;o.bh[Math.floor(a/60)]++;continue}st=free[j]}
+  free[j]=st+svc;starts.push(st);o.served++;o.prompted+=+(pr>0);o.sh[Math.min(OPEN_H-1,Math.floor(st/60))]++;o.attached+=+att;o.comebacks+=+cb;o.busy+=svc;const w=st-a;o.wait+=w;o.wait10+=+(w>10)}
+ return o}
+function run(B,steps0,on,days=400,seed=20261127,ad=null){const p=build(B,steps0,on,ad),r=rng(seed),r2=rng(seed+7919),T={arrivals:0,served:0,balked:0,attached:0,comebacks:0,busy:0,wait:0,wait10:0,prompted:0,bh:new Array(OPEN_H).fill(0),sh:new Array(OPEN_H).fill(0)};
+ for(let d=0;d<days;d++){const o=simDay(p,r,r2);for(const k in o){if(k==='bh'||k==='sh')o[k].forEach((v,i)=>T[k][i]+=v);else T[k]+=o[k]}}
+ const n=days,sites=BAYS_NET/p.bays,rs=(T.served*p.ticket+T.attached*p.addon)/n,rev=rs*sites*365/1e6;
+ return{cycle:p.steps.reduce((a,b)=>a+b,0),arrivals:T.arrivals/n,served:T.served/n,balk:T.balked/T.arrivals,util:T.busy/n/(p.bays*OPEN_H*60),
+  wait:T.wait/T.served,wait10:T.wait10/T.served,attach:T.attached/T.served,cb:T.comebacks/n,bh:T.bh.map(b=>b/n),sh:T.sh.map(b=>b/n),prompted:T.prompted/n,rev,
+  gp:rev*p.margin-T.comebacks/n*p.cb_cost*sites*365/1e6,jobs:T.served/n*sites*365,k8_checks:p.k8_checks||0,k8_att_h:(p.k8_att_min||0)/60}}
+/*END*/
+
+const $=id=>document.getElementById(id);
+const ASM=[
+ {k:'demand',l:'Would-be arrivals per site per day',v:[14,18,24],st:1,f:x=>x,why:'Calibrated to ~44% bay use, as in model v3. Verify: car counts at gemba.'},
+ {k:'patience',l:'Mean driver patience',v:[8,15,25],st:1,f:x=>x+' min',why:'How long a driver will wait. Verify: count drive-offs vs queue length.'},
+ {k:'bays',l:'Bays per site',v:[1,1,3],st:1,f:x=>x,why:'184 bays [PUBLIC, MoU release] vs “over 200” lube stations [PUBLIC, ADNOC lube-change page] → ~1 bay a site. Verify: site visits.'},
+ {k:'ticket',l:'Lube ticket (oil + filter + service)',v:[180,207,245],st:1,f:x=>'AED '+x,why:'Built from ADNOC’s published price card: oil AED 79–231 per 4 L + AED 25 service charge + filter (not published, AED 20–45). Base AED 207 = the core bill in the section above (ticket_model.py). Verify: bills at the bay.'},
+ {k:'attach',l:'Current add-on attach rate',v:[.10,.20,.30],st:.01,f:x=>Math.round(x*100)+'%',why:'Wipers, filters, battery, AC. Verify: upsell offered Y/N, P7.'},
+ {k:'addon',l:'Add-on ticket',v:[140,180,240],st:5,f:x=>'AED '+x,why:'Verify: service menu prices.'},
+ {k:'comeback',l:'Current comeback rate',v:[.005,.02,.04],st:.005,f:x=>(x*100).toFixed(1)+'%',why:'Jobs redone (leak, wrong level). Verify: 1-star reviews mentioning leaks.'},
+ {k:'margin',l:'Gross margin',v:[.45,.525,.60],st:.005,f:x=>(x*100).toFixed(1)+'%',why:'Anchor: public NFR margin 56.2%, 9M 2026.'}];
+const FIX={addon_min:6,cb_min:20,cb_cost:150,newc:0.5,chg:2,fuel_site:1005,k8gate:true,k8_known:.15,k8_fg_cov:.3,k8_offer_fg:.15,k8_offer_hh:.08,k8_accept:.3,k8_flag:.4,k8_now:.1,k8_book:.15,k8_optin:.7,k8_min_fg:2.5,k8_min_hh:3};
+const ROAD={
+ K1:['Site operations manager','Fetch time ≤ 0.5 min; cycle ≤ 27.5 min','Low · stock-outs on rare models; kit the top-20 models (Pareto of the parc)','Walk & time 6 sites · 5S red-tag 2 pilot bays · kits live, roll to 10 sites'],
+ K2:['Digital / ADNOC Rewards product','Check-in ≤ 1.5 min; 60% digital','Medium · app adoption; plate lookup as fallback','Map data rekeyed · prototype in app · live at pilots'],
+ K3:['Technical training lead','Bay cycle ≤ 22 min at peak','Medium · labour cost; flex second tech to peak only','Film the job, spaghetti chart · SMED workshop, new SOP · certify pilot crews'],
+ K4:['Retail IT / POS','Pay-to-exit ≤ 1 min','Low · cash payers; keep cashier route','Time payment walk · handhelds at pilots · roll with K2'],
+ K5:['Car care category manager','Attach 20% → 28% with NPS held','Medium · pushy upsell; photo evidence and a no-pressure script','Audit menu & script · tablet check at pilots · A/B vs control site'],
+ K6:['Quality / HSE','Comebacks ≤ 0.5%','Low · checklist fatigue; make it a gate in the app','Mine 1-star reviews · FMEA on the job, checklist · audit 100 jobs'],
+ K8:['Rewards & digital, with forecourt ops and HSE','Fuel → lube +0.3 pp vs control; ≥25% of new cars offered accept; peak walk-offs not up','Medium · prompt fatigue; show only when service due and a bay is free','Count fuel vs lube visits per hour at 6 sites · prompt + bundle at 2 pilots vs 2 controls · scale if peak queue holds'],
+ K7:['CRM / Rewards marketing','25% booked; repeat rate +8 pp','High · no-shows; 10-min grace and reminder SMS','Size Rewards base by site · slots + reminders pilot · scale on result']};
+const S={};ASM.forEach(a=>S[a.k]=a.v[1]);const steps0=STEPS.map(s=>s[1]);let ON=new Set(Object.keys(KZ));
+const B=()=>({...S,...FIX}),SEED=20261127;const AD=Object.fromEntries(Object.keys(KZ).map(k=>[k,ADOPT[k][0][1]]));
+
+$('steps').innerHTML=STEPS.map((s,i)=>`<div class="sl"><div class="top"><label for="st${i}">${i+1}. ${s[0]}</label><output id="so${i}"></output></div>
+<input type="range" id="st${i}" min="0.5" max="${Math.max(12,s[1]*2)}" step="0.5" value="${s[1]}"><div class="why"><span class="tag ass">[ASSUMPTION]</span> ${s[2]==='VA'?'Value-adding':s[2]==='NNVA'?'Necessary, not value-adding':'Waste'} · ${s[3]}</div></div>`).join('');
+$('asm').innerHTML=ASM.map(a=>`<div class="sl"><div class="top"><label for="a-${a.k}">${a.l}</label><output id="ao-${a.k}"></output></div>
+<input type="range" id="a-${a.k}" min="${a.v[0]}" max="${a.v[2]}" step="${a.st}" value="${a.v[1]}"><div class="why"><span class="tag ass">[ASSUMPTION]</span> low ${a.f(a.v[0])} · base ${a.f(a.v[1])} · high ${a.f(a.v[2])}. ${a.why}</div></div>`).join('');
+$('kz').innerHTML=Object.entries(KZ).map(([k,v])=>{const ov=Object.entries(v[1]).map(([i,m])=>`${STEPS[i][0].toLowerCase()} → ${m} min`).join('; ');
+ const fx=v[2].attach?'attach +8 pp':v[2].comeback?'comebacks → 0.5%':v[2].booked?'25% booked, peak smoothed, retention +8 pp':v[2].conv?`fuel visits → lube +${(v[2].conv*100).toFixed(2)} pp, prompt only when a bay is free`:'',d=ADOPT[k];
+ return`<div class="k"><input type="checkbox" id="k-${k}" checked><span><label for="k-${k}"><b>${k} · ${v[0]}</b></label><span><span class="w">${v[3]}</span> · ${ov||fx}</span>
+ <span class="st">${d[1]}</span><span class="ev">${d[2]}</span>
+ <span class="adl"><label for="ad-${k}">Already in place</label><output id="ado-${k}"></output></span><input type="range" class="adr" id="ad-${k}" min="0" max="0.9" step="0.05" value="${d[0][1]}">
+ <span class="ev"><span class="tag ass">[ASSUMPTION]</span> low ${Math.round(d[0][0]*100)}% · base ${Math.round(d[0][1]*100)}% · high ${Math.round(d[0][2]*100)}%</span></span></div>`}).join('');
+
+const f1=x=>'AED '+x.toFixed(1)+' m',pc=x=>(x*100).toFixed(1)+'%';
+let CUR,FUT;
+function render(){
+ STEPS.forEach((s,i)=>$('so'+i).textContent=steps0[i]+' min');ASM.forEach(a=>$('ao-'+a.k).textContent=a.f(S[a.k]));
+ Object.keys(KZ).forEach(k=>{$('k-'+k).checked=ON.has(k);$('ad-'+k).value=AD[k];$('ado-'+k).textContent=Math.round(AD[k]*100)+'%'});
+ const on=Object.keys(KZ).filter(k=>ON.has(k));CUR=run(B(),steps0,[],400,SEED,AD);FUT=run(B(),steps0,on,400,SEED,AD);
+ const fs=build(B(),steps0,on).steps,mx=Math.max(CUR.cycle,FUT.cycle);
+ const bar=(st,t)=>`<div class="vrow"><div class="lab"><span>${t}</span><span>${st.reduce((a,b)=>a+b,0).toFixed(1)} min · ${Math.round(st.filter((_,i)=>STEPS[i][2]==='VA').reduce((a,b)=>a+b,0)/st.reduce((a,b)=>a+b,0)*100)}% value-adding</span></div>
+ <div class="vbar">${st.map((m,i)=>`<div class="${STEPS[i][2]}" style="flex:0 0 ${m/mx*100}%" title="${STEPS[i][0]}: ${+m.toFixed(2)} min">${m>=2.5?+m.toFixed(1):''}</div>`).join('')}</div></div>`;
+ $('vsm').innerHTML=bar(build(B(),steps0,[],AD).steps,'Current state (network, incl. practices already in place)')+bar(fs,'Future state (selected kaizens)');
+ const d=FUT.gp-CUR.gp;$('gp').textContent=(d>=0?'+':'')+f1(d);
+ $('gpsub').textContent=`${pc(d/NFR)} of LTM non-fuel retail gross profit (AED 1,073 m) · revenue ${d>=0?'+':''}${f1(FUT.rev-CUR.rev)} · ${Math.round((FUT.jobs-CUR.jobs)/1e3).toLocaleString()}k more jobs a year`;
+ $('headline').textContent=`A gemba-led Kaizen programme on the lube bays could add about AED ${Math.round(d)} m of gross profit a year`;
+ const rows=[['Job cycle time',CUR.cycle.toFixed(1)+' min',FUT.cycle.toFixed(1)+' min',FUT.cycle<=CUR.cycle],['Cars served per site-day',CUR.served.toFixed(1),FUT.served.toFixed(1),FUT.served>=CUR.served],
+  ['Drivers lost to the queue',pc(CUR.balk),pc(FUT.balk),FUT.balk<=CUR.balk],['Served cars waiting > 10 min',pc(CUR.wait10),pc(FUT.wait10),FUT.wait10<=CUR.wait10],
+  ['Bay utilisation',pc(CUR.util),pc(FUT.util),null],['Add-on attach',pc(CUR.attach),pc(FUT.attach),FUT.attach>=CUR.attach],['Car care GP, network',f1(CUR.gp),f1(FUT.gp),FUT.gp>=CUR.gp]];
+ $('kpi').innerHTML='<thead><tr><th>KPI</th><th class="n">Now</th><th class="n">After</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n ${r[3]===null?'':r[3]?'up':'dn'}">${r[2]}</td></tr>`).join('')+'</tbody>';
+ let prev=CUR,acc=[],segs=[];for(const k of on){acc.push(k);const x=run(B(),steps0,acc,400,SEED,AD);segs.push([k,prev.gp-CUR.gp,x.gp-prev.gp]);prev=x}
+ const top=Math.max(d,...segs.map(s=>s[1]+Math.max(0,s[2])),1),bot=Math.min(0,...segs.map(s=>s[1]+Math.min(0,s[2]))),span=top-bot,P=v=>(v-bot)/span*100;
+ $('wf').innerHTML=(segs.length?segs.map(([k,b,v])=>`<div class="wr"><span>${k} ${KZ[k][0].split(' (')[0].split(',')[0]}</span><div class="t"><div style="left:${P(Math.min(b,b+v))}%;width:${Math.abs(v)/span*100}%;${v<0?'background:var(--claret)':''}"></div></div><span class="num">${v>=0?'+':''}${v.toFixed(1)}</span></div>`).join(''):'<p class="note">Tick a kaizen to see its value.</p>')+
+  `<div class="wr tot"><span>Total, AED m</span><div class="t"><div style="left:${P(Math.min(0,d))}%;width:${Math.abs(d)/span*100}%"></div></div><span class="num">${d>=0?'+':''}${d.toFixed(1)}</span></div>`;
+ drawDay();roadmap();if(typeof drawPB==='function')drawPB();if(typeof k8calc==='function'){k8calc();k8draw();k8imp()}$('senst').innerHTML='';
+}
+function drawDay(){const s=$('day'),W=s.clientWidth,H=s.clientHeight;if(!W||!CUR)return;
+ const pl=34,pr=8,pt=14,pb=30,mx=Math.max(...CUR.bh,...FUT.bh,0.1),yt=Math.ceil(mx*2)/2,gw=(W-pl-pr)/OPEN_H,bw=Math.max(2,gw*0.36),Y=v=>H-pb-v/yt*(H-pt-pb);
+ let g='';for(let v=0;v<=yt+1e-9;v+=yt<=1.5?0.25:0.5)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--ink2)">${v}</text>`;
+ for(let h=0;h<OPEN_H;h++){const x=pl+h*gw+gw/2;g+=`<rect x="${x-bw-1}" y="${Y(CUR.bh[h])}" width="${bw}" height="${H-pb-Y(CUR.bh[h])}" fill="var(--claret)"><title>${h+6}:00 now ${CUR.bh[h].toFixed(2)}</title></rect><rect x="${x+1}" y="${Y(FUT.bh[h])}" width="${bw}" height="${H-pb-Y(FUT.bh[h])}" fill="var(--teal)"><title>${h+6}:00 after ${FUT.bh[h].toFixed(2)}</title></rect>`;
+  if(h%(W<520?4:2)===0)g+=`<text x="${x}" y="${H-pb+18}" text-anchor="middle" font-size="13" fill="var(--ink2)">${h+6}:00</text>`}
+ s.innerHTML=g;
+ const lc=CUR.bh.reduce((a,b)=>a+b,0),pk=CUR.bh.slice(11,15).reduce((a,b)=>a+b,0);$('daytitle').textContent=`${Math.round(pk/lc*100)}% of lost drivers leave between 17:00 and 21:00`}
+const rs=new ResizeObserver(drawDay);rs.observe($('day'));
+function roadmap(){const lo={...B(),demand:ASM[0].v[0]},hi={...B(),demand:ASM[0].v[2]},c0=run(lo,steps0,[],150,SEED,AD),c1=run(hi,steps0,[],150,SEED,AD);
+ $('road').tBodies[0].innerHTML=Object.entries(KZ).map(([k,v])=>{const a=run(lo,steps0,[k],150,SEED,AD).gp-c0.gp,b=run(hi,steps0,[k],150,SEED,AD).gp-c1.gp,r=ROAD[k],t=r[3].split(' · ');
+  return`<tr><td><b>${k}</b> ${v[0]}</td><td>${r[0]}</td><td>${r[1]}</td><td class="n">${Math.min(a,b).toFixed(1)}–${Math.max(a,b).toFixed(1)}</td><td>${r[2]}</td><td>30: ${t[0]}<br>60: ${t[1]}<br>90: ${t[2]}</td></tr>`}).join('')}
+let tm;const sched=()=>{clearTimeout(tm);tm=setTimeout(render,60)};
+STEPS.forEach((_,i)=>$('st'+i).addEventListener('input',e=>{steps0[i]=+e.target.value;$('so'+i).textContent=steps0[i]+' min';sched()}));
+ASM.forEach(a=>$('a-'+a.k).addEventListener('input',e=>{S[a.k]=+e.target.value;$('ao-'+a.k).textContent=a.f(S[a.k]);sched()}));
+Object.keys(KZ).forEach(k=>{$('k-'+k).addEventListener('change',e=>{e.target.checked?ON.add(k):ON.delete(k);sched()});$('ad-'+k).addEventListener('input',e=>{AD[k]=+e.target.value;$('ado-'+k).textContent=Math.round(AD[k]*100)+'%';sched()})});
+$('allon').onclick=()=>{ON=new Set(Object.keys(KZ));render()};$('alloff').onclick=()=>{ON=new Set();render()};$('flow').onclick=()=>{ON=new Set(['K1','K2','K3','K4']);render()};
+$('sens').onclick=()=>{const all=Object.keys(KZ);let h='<table><thead><tr><th>Demand / patience</th><th class="n">8 min</th><th class="n">15 min</th><th class="n">25 min</th></tr></thead><tbody>';
+ for(const dm of ASM[0].v){h+=`<tr><td>${dm} cars/site-day</td>`;for(const pt of [8,15,25]){const b={...B(),demand:dm,patience:pt};h+=`<td class="n">${f1(run(b,steps0,all,200,SEED,AD).gp-run(b,steps0,[],200,SEED,AD).gp)}</td>`}h+='</tr>'}
+ h+='</tbody></table><table style="margin-top:14px"><thead><tr><th>Already in place (all eight)</th><th class="n">Uplift</th></tr></thead><tbody>';
+ [['Low: little in place',0],['Base: public evidence',1],['High: much in place',2]].forEach(([l,j])=>{const ad=Object.fromEntries(Object.keys(KZ).map(k=>[k,ADOPT[k][0][j]]));h+=`<tr><td>${l}</td><td class="n">${f1(run(B(),steps0,all,200,SEED,ad).gp-run(B(),steps0,[],200,SEED,ad).gp)}</td></tr>`});
+ const z=Object.fromEntries(Object.keys(KZ).map(k=>[k,0]));h+=`<tr><td>Nothing in place</td><td class="n">${f1(run(B(),steps0,all,200,SEED,z).gp-run(B(),steps0,[],200,SEED,z).gp)}</td></tr>`;
+ $('senst').innerHTML=h+'</tbody></table><p class="note" style="margin-top:8px">All eight kaizens on, other inputs as set. Demand and how much ADNOC already does move the answer most; patience barely does, because the kaizens cut the queue itself.</p>'};
+/*TICKET*/
+const TK={g:[['Silver 10W40 (5k km)',79,25],['Silver+Eco 5W30 (10k km)',112,35],['Gold 5W40 (15k km)',153,30],['Gold 0W40 (20k km)',231,10]],
+ s:[[4,55],[5,30],[6.5,15]],filter:30,mk:1.1,flush:5,SERVICE:25,FLUSH:239};
+function ticket(T){const gs=T.g.reduce((a,x)=>a+x[2],0)||1,ss=T.s.reduce((a,x)=>a+x[1],0)||1;
+ let oil4=0,extra=0;const per=T.g.map(([n,p,w])=>{let b=0;for(const[l,sw]of T.s){const ex=Math.max(0,l-4)*p/4*T.mk;b+=sw/ss*(p+ex+T.filter+T.SERVICE)}
+  oil4+=w/gs*p;for(const[l,sw]of T.s)extra+=w/gs*sw/ss*Math.max(0,l-4)*p/4*T.mk;return[n,w/gs,b]});
+ const parts=[['Oil, first 4 L pack',oil4,'PUBLIC price × assumed grade mix'],['Extra litres (5 L+ engines)',extra,'PUBLIC price × assumed engine mix'],['Oil filter',T.filter,'ASSUMPTION, not published'],['Service charge',T.SERVICE,'PUBLIC, ADNOC'],['Engine flush (attach-weighted)',T.flush/100*T.FLUSH,'PUBLIC AED 239 × assumed attach']];
+ const total=parts.reduce((a,p)=>a+p[1],0);return{parts,total,core:total-parts[4][1],per}}
+/*TEND*/
+const TIN=[...TK.g.map((g,i)=>({id:'tg'+i,l:g[0]+' · AED '+g[1]+'/4 L',min:0,max:60,st:1,get:()=>TK.g[i][2],set:v=>TK.g[i][2]=v,f:v=>v+'% of jobs',tag:'<span class="tag ass">[ASSUMPTION]</span> grade mix; price <span class="tag pub">[PUBLIC]</span>'})),
+ ...TK.s.map((s,i)=>({id:'ts'+i,l:'Engines taking '+s[0]+' L',min:0,max:80,st:1,get:()=>TK.s[i][1],set:v=>TK.s[i][1]=v,f:v=>v+'% of cars',tag:'<span class="tag ass">[ASSUMPTION]</span> engine mix. Verify: car counts by model at gemba.'})),
+ {id:'tf',l:'Oil filter price',min:20,max:45,st:1,get:()=>TK.filter,set:v=>TK.filter=v,f:v=>'AED '+v,tag:'<span class="tag ass">[ASSUMPTION]</span> AED 20–45. Not published. Verify: a receipt at the bay.'},
+ {id:'tm',l:'Extra-litre markup vs 4 L pack',min:1,max:1.3,st:.05,get:()=>TK.mk,set:v=>TK.mk=v,f:v=>'×'+v.toFixed(2),tag:'<span class="tag ass">[ASSUMPTION]</span> 1 L top-ups cost more per litre than the 4 L pack.'},
+ {id:'tl',l:'Jobs adding an engine flush',min:0,max:15,st:1,get:()=>TK.flush,set:v=>TK.flush=v,f:v=>v+'%',tag:'<span class="tag ass">[ASSUMPTION]</span> 2–10%; flush AED 239 <span class="tag pub">[PUBLIC]</span>.'}];
+$('tkin').innerHTML=TIN.map(t=>`<div class="sl"><div class="top"><label for="${t.id}">${t.l}</label><output id="${t.id}o"></output></div><input type="range" id="${t.id}" min="${t.min}" max="${t.max}" step="${t.st}" value="${t.get()}"><div class="why">${t.tag}</div></div>`).join('');
+function renderTK(){const r=ticket(TK);TIN.forEach(t=>{$(t.id).value=t.get();$(t.id+'o').textContent=t.f(t.get())});
+ $('tkbig').textContent='AED '+Math.round(r.total);
+ $('tktitle').textContent=`A customer pays about AED ${Math.round(r.total)} per lube change; ${Math.round((r.parts[0][1]+r.parts[1][1])/r.total*100)}% of it is oil`;
+ $('tkbar').innerHTML=r.parts.map((p,i)=>`<div class="tk${i}" style="flex:0 0 ${p[1]/r.total*100}%" title="${p[0]}: AED ${p[1].toFixed(0)}">${p[1]/r.total>.08?Math.round(p[1]):''}</div>`).join('');
+ $('tktab').innerHTML='<thead><tr><th>Component</th><th class="n">AED</th><th class="n">Share</th><th>Source</th></tr></thead><tbody>'+r.parts.map((p,i)=>`<tr><td><i class="tk${i}" style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px"></i>${p[0]}</td><td class="n">${p[1].toFixed(0)}</td><td class="n">${(p[1]/r.total*100).toFixed(0)}%</td><td class="note">${p[2]}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n"><b>${r.total.toFixed(0)}</b></td><td class="n">100%</td><td></td></tr></tbody>`;
+ $('tkgrade').innerHTML='<thead><tr><th>Oil grade</th><th class="n">Jobs</th><th class="n">Avg bill, AED</th></tr></thead><tbody>'+r.per.map(([n,w,b])=>`<tr><td>${n}</td><td class="n">${(w*100).toFixed(0)}%</td><td class="n">${b.toFixed(0)}</td></tr>`).join('')+'</tbody>';
+ $('tkuse').textContent=`Use AED ${Math.round(r.core)} as the lube ticket`}
+TIN.forEach(t=>$(t.id).addEventListener('input',e=>{t.set(+e.target.value);renderTK()}));
+$('tkuse').onclick=()=>{const c=Math.round(ticket(TK).core);S.ticket=Math.min(245,Math.max(180,c));$('ao-ticket').textContent='AED '+S.ticket;render()};
+renderTK();
+
+/*PLAYBOOK*/
+const PB={
+ K1:{s:[[['b',10,40,110,140,'Lube bay','g'],['b',185,40,95,60,'Lube store','c'],['p','M122 110 C145 100,160 72,183 72','c',1],['p','M183 88 C160 100,160 145,122 145','c',1],['p','M122 128 C155 128,165 110,190 102','c',1]],'About 3 min walking, often 2 trips',
+      [['b',10,40,110,140,'Lube bay','g'],['b',150,110,60,50,'Kit','t'],['p','M148 135 L124 135','t',0],['b',225,40,60,45,'Store','g'],['p','M255 87 L255 97 L180 97 L180 107','g',1]],'About 0.5 min, kit waits at the bay'],
+  how:['One labelled tote per common model: filter, drain-plug washer, the right ADNOC oil (4 L pack, plus a 1 L top-up for 5 L+ engines), service sticker, wipes.','Kit the top-20 models by the arriving mix (Pareto). Toyota and Nissan were ~34% of 9M 2026 new-car sales [PUBLIC: ZigWheels]; Chinese brands rising.','The storekeeper picks totes in quiet hours (mornings, ~13:00–15:00); with K7 live, pick for the cars actually booked.','Two-bin refill: an empty tote is the reorder signal. 5S marked spots at the bay make a missing kit obvious.','Rare models fall back to the store walk.'],
+  check:'Watch 10 jobs. How often does the technician leave the bay for parts? If rarely, raise “already in place”.'},
+ K2:{s:[[['b',5,85,70,44,'Car','g'],['b',95,85,85,44,'Tech types','g'],['b',200,75,85,64,'Paper card','c'],['p','M77 107 L93 107','g',0],['p','M182 107 L198 107','c',1]],'About 4 min: keys, mileage, history rekeyed',
+      [['b',5,85,70,44,'Car','g'],['b',95,85,85,44,'Plate read','t'],['b',200,85,85,44,'Card ready','t'],['p','M77 107 L93 107','t',0],['p','M182 107 L198 107','t',0]],'About 1.5 min: tech only confirms km'],
+  how:['Plate camera or app QR at bay entry pulls the car’s profile: model, last service, km, oil grade.','Job card is pre-filled on a tablet; the technician confirms mileage and starts.','Reuses the plate recognition already on fuel lanes (Fill & Go, Magnati terminals) instead of new hardware.','Fallback: type the plate. Never block a job on the tech.'],
+  check:'Time from the car stopping to the first spanner. Is anything written on paper or typed twice?'},
+ K3:{s:[[['t',5,70,'One tech'],['b',5,80,70,44,'Drain 8','g'],['b',80,80,50,44,'Wait','c'],['b',135,80,70,44,'Refill 4','g'],['b',210,80,70,44,'Check 3','g']],'Steps in a line: about 15 min',
+      [['t',5,62,'Pit tech'],['b',5,70,165,40,'Drain + filter 8','t'],['t',5,132,'Top tech'],['b',60,140,70,40,'Refill 2.5','t'],['b',135,140,75,40,'Check 1.5','t']],'Steps overlap: about 12 min'],
+  how:['Pit tech: drain, filter, plug, underbody look.','Top tech: bonnet up, fluids, lights and wipers while it drains; refill as soon as the plug is in.','SMED: move bonnet-up checks from after draining to during draining.','Second technician at peak only (17:00–21:00); one-tech standard off-peak keeps labour cost flat.'],
+  check:'At 18:00, how many technicians per car? Does anyone stand and wait for the oil to drain?'},
+ K4:{s:[[['b',10,60,110,110,'Lube bay','g'],['b',195,60,85,55,'Cashier','c'],['p','M122 100 C150 85,170 80,193 85','c',1],['p','M193 100 C170 115,150 125,122 130','c',1]],'About 3 min: walk inside, queue, walk back',
+      [['b',10,60,110,110,'Lube bay','g'],['b',135,95,80,44,'Handheld','t'],['p','M133 117 L122 117','t',0]],'About 1 min: tap card, Wallet or RFID at the bay'],
+  how:['Handheld POS at the bay, or charge ADNOC Wallet / RFID tag on the spot.','Digital receipt and next-service-due date go to the app (feeds K7).','Cashier route stays for cash payers.'],
+  check:'Do you pay at the bay or walk inside? Time from “done” to driving off.'},
+ K5:{s:[[['b',0,85,84,44,'Tech','g'],['b',98,85,84,44,'Verbal tip','c'],['b',196,85,84,44,'No thanks','g'],['p','M86 107 L96 107','c',0],['p','M184 107 L194 107','c',0]],'Advice without evidence: attach ~20%',
+      [['b',0,85,84,44,'Tablet check','t'],['b',98,85,84,44,'Photos to app','t'],['b',196,85,84,44,'Tap to buy','t'],['p','M86 107 L96 107','t',0],['p','M184 107 L194 107','t',0]],'Show, don’t sell: attach ~28%'],
+  how:['The free 12-point check ADNOC already offers, done on a tablet with photos: wiper blades, tyre tread, battery reading, air filter.','Photo report goes to the customer’s app before they leave, with fixed menu prices.','Customer taps to approve; fitting happens in the same visit.','No-pressure script. Attach is tracked with a complaint and refund guardrail so it doesn’t turn pushy.'],
+  check:'With the 12-point check, do you get photos or a written report, or just a verbal tip?'},
+ K6:{s:[[['b',0,85,84,44,'Job done','g'],['b',98,85,84,44,'Plug loose','c'],['b',196,85,84,44,'Comeback','c'],['p','M86 107 L96 107','c',0],['p','M184 107 L194 107','c',0]],'About 2% of jobs redone',
+      [['b',0,85,84,44,'Checklist','t'],['b',98,85,84,44,'All ticked','t'],['b',196,85,84,44,'Job closes','t'],['p','M86 107 L96 107','t',0],['p','M184 107 L194 107','t',0]],'Comebacks to about 0.5%'],
+  how:['FMEA on the lube job ranks the failure modes: loose drain plug, wrong level, cap left off, wrong oil grade.','The checklist is a gate in the job app: the job can’t close until each item is ticked.','Preset torque wrench; dipstick photo as proof of level.','Audit 100 jobs a month; SPC chart on comebacks per site. Aligns with Nissan bay certification.'],
+  check:'Read 1-star Google reviews for leaks, wrong oil or a warning light after service.'},
+ K8:{s:[[['b',0,85,84,44,'Fuel stop','g'],['b',98,85,84,44,'Oasis offer','g'],['b',196,85,84,44,'Drive off','c'],['p','M86 107 L96 107','g',0],['p','M184 107 L194 107','c',0]],'About 1.3% of fuel visits become a lube job',
+      [['b',0,85,84,44,'Plate read','t'],['b',98,85,84,44,'Due + bay free','t'],['b',196,85,84,44,'Into bay','t'],['p','M86 107 L96 107','t',0],['p','M184 107 L194 107','t',0]],'+0.25 pp: about 2.5 more jobs a site-day, off-peak'],
+  how:['Known car: Fill & Go plate recognition (or the app) looks up the last lube date; if a service is due and the bay is free, the screen says so.','New car: the camera finds no match (or the attendant’s handheld reads the plate where there is no Fill & Go); the screen offers a free 2-minute check and the driver opts in with one tap.','The attendant checks the oil physically in front of the customer: a dipstick drop on a white card for colour, feel and flow for viscosity, a photo of the service sticker km.','The condition card (green / amber / red, with photos) goes to the app; red means bay now if free, otherwise book an off-peak slot.','Consent first (UAE PDPL); engine off and nozzle out before the bonnet opens.','If a service is due within ~1,000 km and the bay is free now, the forecourt screen and app show: “Oil change due · bay free · ~20 min”.','The pump attendant has one line to say; a fuel-plus-lube bundle (e.g. double fuel points this week) gives a reason to say yes.','No prompt at peak or when the bay is busy, so it fills idle bay time instead of the evening queue.','Works like ADNOC’s existing ‘4th wash free’ and Oasis screen offers, pointed at lube.'],
+  check:'At a Fill & Go station: does the screen or app ever offer car care? Does the attendant offer to check the oil? What happens to a car the system doesn’t know?'},
+ K7:{s:[[['b',0,85,84,44,'Walk-ins','g'],['b',98,85,84,44,'Peak queue','c'],['b',196,85,84,44,'Drive off','c'],['p','M86 107 L96 107','c',0],['p','M184 107 L194 107','c',0]],'Evening peak: more than 1 in 4 leave',
+      [['b',0,85,84,44,'Reminder','t'],['b',98,85,84,44,'Booked slot','t'],['b',196,85,84,44,'Served','t'],['p','M86 107 L96 107','t',0],['p','M184 107 L194 107','t',0]],'25% booked, peak smoothed, more repeat visits'],
+  how:['ADNOC Rewards knows the last lube date. A reminder goes out at ~90% of the oil’s interval (7,000–20,000 km by grade [PUBLIC: ADNOC lube page]).','Bookable lube slots in the app, with Rewards points nudging off-peak times.','Booked cars skip the queue; 10-minute grace for no-shows.','Win-back offer for customers who have lapsed.'],
+  check:'Can you book a lube slot in the app? Did a service reminder ever arrive after a visit?'}};
+function scene(items){return items.map(it=>{const[t]=it;
+ if(t==='b'){const[,x,y,w,hh,l,k]=it,ty=hh>70?y+20:y+hh/2;return`<rect class="sc-${k}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" stroke-width="1"/><text class="sl-t" x="${x+w/2}" y="${ty}" text-anchor="middle" dominant-baseline="central">${l}</text>`}
+ if(t==='p'){const[,d,k,da]=it,col=k==='c'?'var(--claret)':k==='t'?'var(--teal)':'var(--ink2)';return`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.5" ${da?'stroke-dasharray="4 3"':''} marker-end="url(#pba)"/>`}
+ if(t==='t'){const[,x,y,l]=it;return`<text class="sl-s" x="${x}" y="${y}">${l}</text>`}}).join('')}
+let PBK='K1';
+function drawPB(){const k=PBK,p=PB[k],[b,bc,a,ac]=p.s;
+ $('pbtabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
+ $('pbtitle').textContent=`${k} · ${KZ[k][0]}`;$('pbwaste').textContent=`Waste removed: ${KZ[k][3]} · Public status: ${ADOPT[k][1]}`;
+ $('pbsvg').innerHTML=`<defs><marker id="pba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+ <rect x="0.5" y="0.5" width="300" height="258" rx="10" fill="none" stroke="var(--rule)" stroke-dasharray="4 4"/><rect x="379.5" y="0.5" width="300" height="258" rx="10" fill="none" stroke="var(--rule)" stroke-dasharray="4 4"/>
+ <text class="sl-h" x="14" y="24">Today</text><text class="sl-h" x="393" y="24">After the kaizen</text>
+ <g transform="translate(10,10)">${scene(b)}</g><g transform="translate(389,10)">${scene(a)}</g>
+ <text class="sl-s" x="150" y="238" text-anchor="middle">${bc}</text><text class="sl-s" x="530" y="238" text-anchor="middle">${ac}</text>
+ <path d="M318 130 L362 130" stroke="var(--ink)" stroke-width="2" fill="none" marker-end="url(#pba)"/>`;
+ $('pbhow').innerHTML=p.how.map(x=>`<li>${x}</li>`).join('');$('pbcheck').textContent=p.check;$('pbev').textContent=ADOPT[k][2];
+ const r=ROAD[k],t=r[3].split(' · ');
+ $('pbplan').innerHTML=`<thead><tr><th>Owner</th><th>KPI → target</th><th>Effort · risk</th></tr></thead><tbody><tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr></tbody>`+
+  `<thead><tr><th>Days 1–30</th><th>Days 31–60</th><th>Days 61–90</th></tr></thead><tbody><tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr></tbody>`;
+ const dem=ASM[0].v,ads=[0,AD[k],ADOPT[k][0][2]],lab=['None in place',`Current setting (${Math.round(AD[k]*100)}%)`,`High (${Math.round(ADOPT[k][0][2]*100)}%)`];
+ let h='<thead><tr><th>Already in place</th>'+dem.map(d=>`<th class="n">${d} cars/day</th>`).join('')+'</tr></thead><tbody>';
+ ads.forEach((a,i)=>{const ad={...AD,[k]:a};h+=`<tr><td>${lab[i]}</td>`+dem.map(d=>{const bb={...B(),demand:d};return`<td class="n">${(run(bb,steps0,[k],400,SEED,ad).gp-run(bb,steps0,[],400,SEED,ad).gp).toFixed(1)}</td>`}).join('')+'</tr>'});
+ $('pbval').innerHTML=h+'</tbody>';
+ const c=run(B(),steps0,[],400,SEED,AD),f=run(B(),steps0,[k],400,SEED,AD);
+ $('pbdelta').textContent=`On its own at current settings: cycle ${c.cycle.toFixed(1)} → ${f.cycle.toFixed(1)} min · drivers lost ${(c.balk*100).toFixed(1)}% → ${(f.balk*100).toFixed(1)}% · attach ${(c.attach*100).toFixed(1)}% → ${(f.attach*100).toFixed(1)}% · ${Math.round((f.jobs-c.jobs)/1e3)}k more jobs a year · +AED ${(f.gp-c.gp).toFixed(1)} m GP.`}
+$('pbtabs').innerHTML=Object.keys(KZ).map(k=>`<button type="button" data-k="${k}">${k} ${KZ[k][0].split(' (')[0].split(',')[0].split(' + ')[0]}</button>`).join('');
+$('pbtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{PBK=b.dataset.k;drawPB()});
+
+/*K8FUNNEL*/
+const K8F=[['k8_known','Cars already in the database',.05,.3,.01,v=>Math.round(v*100)+'%','App-registered or past ADNOC lube. Verify: Fill & Go match rate.'],
+ ['k8_fg_cov','Lube sites with Fill & Go cameras',.05,1,.05,v=>Math.round(v*100)+'%','13 stations in 2024, national rollout planned [PUBLIC: Gulf Business]. Others use handheld OCR.'],
+ ['k8_offer_fg','New cars offered a check (camera sites)',.08,.25,.01,v=>Math.round(v*100)+'%','Off-peak, attendant free.'],
+ ['k8_offer_hh','New cars offered a check (handheld sites)',.04,.15,.01,v=>Math.round(v*100)+'%','Attendant spots and offers.'],
+ ['k8_accept','Accept the free check',.2,.45,.01,v=>Math.round(v*100)+'%','Verify: pilot.'],
+ ['k8_flag','Check flags oil (colour, viscosity, sticker km)',.3,.55,.01,v=>Math.round(v*100)+'%','Verify: pilot logs.'],
+ ['k8_now','Flagged cars that go into the bay now',.05,.2,.01,v=>Math.round(v*100)+'%','Only when the bay is free.'],
+ ['k8_book','Flagged cars that book a slot',.1,.25,.01,v=>Math.round(v*100)+'%','Off-peak slot within 14 days.']];
+$('k8f').innerHTML=K8F.map(([k,l,lo,hi,st,f,w])=>`<div class="sl"><div class="top"><label for="f-${k}">${l}</label><output id="fo-${k}">${f(FIX[k])}</output></div><input type="range" id="f-${k}" min="${lo}" max="${hi}" step="${st}" value="${FIX[k]}"><div class="why"><span class="tag ass">[ASSUMPTION]</span> ${w}</div></div>`).join('');
+K8F.forEach(([k,,,,,f])=>$('f-'+k).addEventListener('input',e=>{FIX[k]=+e.target.value;$('fo-'+k).textContent=f(FIX[k]);sched()}));
+function k8imp(){const c=K8R.c,f=K8R.f,keep=[FIX.k8_now,FIX.k8_book];FIX.k8_now=0;FIX.k8_book=0;const a=run(B(),steps0,['K8'],400,SEED,AD);FIX.k8_now=keep[0];const b=run(B(),steps0,['K8'],400,SEED,AD);FIX.k8_book=keep[1];
+ const sites=BAYS_NET/S.bays,row=(l,v)=>`<tr><td>${l}</td><td class="n">${v}</td></tr>`;
+ $('k8imp').innerHTML='<tbody>'+row('Known-car prompt','+'+f1(a.gp-c.gp))+row('New car → bay now','+'+f1(b.gp-a.gp))+row('New car → booked slot','+'+f1(f.gp-b.gp))+
+  `<tr><td><b>K8 total, gross profit</b></td><td class="n"><b>+${f1(f.gp-c.gp)}</b></td></tr>`+row('Revenue','+'+f1(f.rev-c.rev))+row('Extra lube jobs',`+${Math.round((f.jobs-c.jobs)/1e3)}k`)+
+  row('Checks per site a day',f.k8_checks.toFixed(1))+row('Attendant time per site a day',f.k8_att_h.toFixed(1)+' h')+row('Cars opted in, first months',`~${Math.round(f.k8_checks*FIX.k8_optin*sites*30/1e3)}k a month`)+
+  row('Share of LTM non-fuel GP',((f.gp-c.gp)/NFR*100).toFixed(1)+'%')+'</tbody>';$('k8mco').textContent='Opt-ins fall as the database fills; known cars then move to the screen prompt.'}
+$('k8mc').onclick=()=>{const R={k8_known:[.05,.15,.3],k8_fg_cov:[.05,.3,1],k8_offer_fg:[.08,.15,.25],k8_offer_hh:[.04,.08,.15],k8_accept:[.2,.3,.45],k8_flag:[.3,.4,.55],k8_now:[.05,.1,.2],k8_book:[.1,.15,.25],k8_optin:[.5,.7,.85]};
+ const keep={...FIX},r=rng(7),c=run(B(),steps0,[],200,SEED,AD),out=[];
+ for(let i=0;i<60;i++){for(const k in R)FIX[k]=tri(r(),R[k][0],R[k][1],R[k][2]);out.push(run(B(),steps0,['K8'],200,SEED,AD).gp-c.gp)}
+ Object.assign(FIX,keep);out.sort((a,b)=>a-b);const q=p=>out[Math.floor(p*(out.length-1))];
+ $('k8mco').textContent=`60 scenarios over the funnel ranges: P10 +${f1(q(.1))} · P50 +${f1(q(.5))} · P90 +${f1(q(.9))} gross profit a year.`};
+
+/*K8VIEW*/
+let K8V='a',K8R=null;
+function k8calc(){const c=run(B(),steps0,[],400,SEED,AD),f=run(B(),steps0,['K8'],400,SEED,AD);K8R={c,f}}
+function k8draw(){if(!K8R)return;const{c,f}=K8R,after=K8V!=='b',nw=K8V==='n',r=after?f:c,fs=FIX.fuel_site;
+ $('k8b').setAttribute('aria-pressed',K8V==='b');$('k8a').setAttribute('aria-pressed',K8V==='a');$('k8n').setAttribute('aria-pressed',nw);
+ $('k8co').textContent='+'+(KZ.K8[2].conv*100).toFixed(2)+' pp';
+ const conv=r.served/fs,dots=Math.max(1,Math.round(r.served/3)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const scr=nw?['New here? Free 2-min oil check','Tap to opt in, or tell the attendant']:after?['Oil change due in ~800 km','Bay free now · about 20 min']:['Oasis: coffee + croissant','Thank you for fuelling'];
+ let g=`<defs><marker id="k8m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>`;
+ g+=`<rect x="20" y="64" width="380" height="14" rx="3" fill="var(--grey)"/>`;
+ g+=`<rect x="70" y="10" width="280" height="46" rx="6" class="${after?'sc-t':'sc-g'}" stroke-width="1.5"/><text class="sl-t" x="210" y="27" text-anchor="middle" dominant-baseline="central">${scr[0]}</text><text class="sl-s" x="210" y="45" text-anchor="middle" dominant-baseline="central">${scr[1]}</text>`;
+ [70,190,310].forEach((x,i)=>{g+=`<rect x="${x}" y="110" width="22" height="56" rx="3" fill="var(--ink2)"/><rect x="${x+3}" y="116" width="16" height="12" rx="2" fill="var(--card)"/>`;
+  g+=`<rect x="${x+32}" y="96" width="44" height="84" rx="12" class="sc-g" stroke-width="1"/><rect x="${x+38}" y="110" width="32" height="18" rx="4" fill="var(--rule)"/>`});
+ if(nw){g+=`<rect x="352" y="96" width="44" height="84" rx="12" class="sc-t" stroke-width="1.5"/><path d="M352 112 L338 92 L410 92 L396 112" fill="none" stroke="var(--teal)" stroke-width="2"/>`;
+  g+=`<circle cx="420" cy="118" r="8" fill="var(--ink)"/><rect x="413" y="128" width="14" height="30" rx="5" fill="var(--ink)"/>`;
+  g+=`<rect x="20" y="196" width="400" height="98" rx="8" class="sc-t" stroke-width="1"/><text class="sl-h" x="34" y="218">Example condition card</text>`;
+  g+=`<text class="sl-s" x="34" y="242">Colour (white-card drop): dark brown</text><text class="sl-s" x="34" y="262">Viscosity (feel and flow): thin</text><text class="sl-s" x="34" y="282">Sticker: 1,200 km past due</text>`;
+  g+=`<rect x="300" y="250" width="104" height="30" rx="15" fill="var(--claret)"/><text x="352" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Due now</text>`}
+ else g+=`<text class="sl-s" x="210" y="206" text-anchor="middle">${Math.round(fs).toLocaleString()} fuel visits a station a day</text>`;
+ g+=`<rect x="470" y="70" width="190" height="150" rx="8" class="sc-g" stroke-width="1"/><text class="sl-h" x="565" y="92" text-anchor="middle">Lube bay</text>`;
+ g+=`<rect x="490" y="104" width="150" height="100" rx="4" fill="var(--rule)"/><rect x="542" y="114" width="46" height="80" rx="12" class="${after?'sc-t':'sc-g'}" stroke-width="1"/>`;
+ const path='M400 150 C430 150,445 154,488 154';
+ g+=`<path id="k8p" d="${path}" fill="none" stroke="${after?'var(--teal)':'var(--grey)'}" stroke-width="${after?2.5:1.5}" stroke-dasharray="5 4" marker-end="url(#k8m)"/>`;
+ if(!reduce)for(let i=0;i<dots;i++)g+=`<circle r="4" fill="${after?'var(--teal)':'var(--ink2)'}"><animateMotion dur="2.4s" begin="${(i*2.4/dots).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`;
+ g+=`<text class="sl-h" x="565" y="246" text-anchor="middle">${r.served.toFixed(1)} lube jobs a day</text><text class="sl-s" x="565" y="266" text-anchor="middle">${(conv*100).toFixed(2)}% of fuel visits</text>${after&&!nw?`<text class="sl-s" x="565" y="284" text-anchor="middle">${r.prompted.toFixed(1)} a day from K8</text>`:''}`;
+ g+=`<text class="sl-s" x="${nw?440:20}" y="312">${nw?'Bay now if free, else book off-peak':after?'Prompt only for drivers due a service'+(FIX.k8gate?', only when the bay is free':', even when the bay is busy'):'Screen shows shop offers; nothing points to the bay'}</text>`;
+ $('k8svg').innerHTML=g;
+ const row=(l,a,b,good)=>`<tr><td>${l}</td><td class="n">${a}</td><td class="n ${good==null?'':good?'up':'dn'}">${b}</td></tr>`;
+ $('k8kpi').innerHTML='<thead><tr><th>Per lube site</th><th class="n">Before</th><th class="n">After K8 (both routes)</th></tr></thead><tbody>'+
+  row('Lube jobs a day',c.served.toFixed(1),f.served.toFixed(1),f.served>=c.served)+
+  row('Share of fuel visits',(c.served/fs*100).toFixed(2)+'%',(f.served/fs*100).toFixed(2)+'%',f.served>=c.served)+
+  row('Bay utilisation',(c.util*100).toFixed(1)+'%',(f.util*100).toFixed(1)+'%',null)+
+  row('Walk-ins lost to the queue',(c.balk*100).toFixed(1)+'%',(f.balk*100).toFixed(1)+'%',f.balk<=c.balk+0.002)+
+  row('Car care GP, network',f1(c.gp),f1(f.gp),f.gp>=c.gp)+`</tbody>`;
+ $('k8title').textContent=`K8 before and after: +${(f.served-c.served).toFixed(1)} lube jobs a site-day, about +AED ${(f.gp-c.gp).toFixed(1)} m GP a year`;
+ const s=$('k8hr'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const pl=30,pr=6,pt=10,pb=26,mx=Math.max(...c.sh,...f.sh,.1),yt=Math.ceil(mx*4)/4,gw=(W-pl-pr)/OPEN_H,bw=Math.max(2,gw*.36),Y=v=>H-pb-v/yt*(H-pt-pb);
+ let q='';for(let v=0;v<=yt+1e-9;v+=.5)q+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${pl-5}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--ink2)">${v}</text>`;
+ for(let i=0;i<OPEN_H;i++){const x=pl+i*gw+gw/2;q+=`<rect x="${x-bw-1}" y="${Y(c.sh[i])}" width="${bw}" height="${H-pb-Y(c.sh[i])}" fill="var(--grey)"/><rect x="${x+1}" y="${Y(f.sh[i])}" width="${bw}" height="${H-pb-Y(f.sh[i])}" fill="var(--teal)"/>`;
+  if(i%(W<520?4:3)===0)q+=`<text x="${x}" y="${H-pb+17}" text-anchor="middle" font-size="13" fill="var(--ink2)">${i+6}:00</text>`}
+ s.innerHTML=q}
+const k8ro=new ResizeObserver(k8draw);k8ro.observe($('k8hr'));
+$('k8b').onclick=()=>{K8V='b';k8draw()};$('k8a').onclick=()=>{K8V='a';k8draw()};$('k8n').onclick=()=>{K8V='n';k8draw()};
+$('k8c').addEventListener('input',e=>{KZ.K8[2].conv=+e.target.value/100;$('k8co').textContent='+'+(+e.target.value).toFixed(2)+' pp';sched()});
+$('k8g').addEventListener('change',e=>{FIX.k8gate=e.target.checked;sched()});
+
+render();
+}
+</script>
+</body>
+</html>
