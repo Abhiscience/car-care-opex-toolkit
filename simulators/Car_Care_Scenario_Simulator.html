@@ -80,7 +80,7 @@ th{font-weight:600;color:var(--ink2)}
 </head>
 <body>
 <section class="band"><div class="wrap">
-  <h1>Three bay-level levers could add about AED 68 m of gross profit a year, roughly 6% of non-fuel retail</h1>
+  <h1 id="headline">Three bay-level levers could add about AED 66 m of gross profit a year, roughly 6% of non-fuel retail</h1>
   <p class="sub">Scenario simulator for ADNOC Distribution's 184 lube bays: L1 bay utilisation, L2 add-on attach, L3 customer retention. Move any assumption and the answer updates. Model v3, refreshed to the Q3/9M 2026 results (9 Nov 2026).</p>
 
   <div class="grid">
@@ -155,7 +155,7 @@ th{font-weight:600;color:var(--ink2)}
 /*MODEL*/
 const BAYS=184, NFR=1073;
 const IN=[
- {k:'ticket',l:'Lube ticket',u:'AED',v:[180,220,280],st:5,f:x=>'AED '+x,why:'Quick-lube ticket incl. filter. Verify: price boards, P3.'},
+ {k:'ticket',l:'Lube ticket',u:'AED',v:[180,207,245],st:1,f:x=>'AED '+x,why:'Built from ADNOC’s published lube price card: oil AED 79–231 per 4 L + AED 25 service charge + filter (ticket_model.py). Verify: bills at the bay.'},
  {k:'job',l:'Job time',u:'min',v:[25,30,40],st:1,f:x=>x+' min',why:'Lube job incl. handover. Verify: mystery-shop timings, P7.'},
  {k:'hours',l:'Bay hours per day',u:'h',v:[14,16,18],st:.5,f:x=>x+' h',why:'Operating hours. Verify: site visits, station locator hours.'},
  {k:'dutil',l:'Δ utilisation',u:'pp',v:[5,10,15],st:.5,f:x=>'+'+x+' pp',why:'Uplift from bay SOP, booking, reminders. Verify: observed jobs/hour, P7.'},
@@ -164,7 +164,7 @@ const IN=[
  {k:'addon',l:'Add-on ticket',u:'AED',v:[140,180,240],st:5,f:x=>'AED '+x,why:'Average add-on sale. Verify: service menus, P3.'},
  {k:'ret',l:'Retention lift',u:'pp',v:[5,15,25],st:1,f:x=>'+'+x+' pp',why:'Repeat-rate gain from reminders via Rewards. Verify: pilot control group.'},
  {k:'newc',l:'New-customer share',u:'%',v:[40,50,60],st:1,f:x=>x+'%',why:'Share of jobs from first-time customers. Verify: exit survey, P7.'},
- {k:'chg',l:'Oil changes per year',u:'',v:[1.5,2,2.5],st:.1,f:x=>x.toFixed(1),why:'UAE ~25–30k km/yr at 10–15k km intervals. Verify: OEM service schedules.'},
+ {k:'chg',l:'Oil changes per year',u:'',v:[1.5,2.1,2.5],st:.1,f:x=>x.toFixed(1),why:'About 20,800 km a year (Caltex: 103,900 km on a 5-year-old GCC car) at a 10,000 km interval (Toyota, PitStop Arabia). Verify: OEM service schedules.'},
  {k:'margin',l:'Gross margin',u:'%',v:[45,52.5,60],st:.5,f:x=>x+'%',why:'Car care GP margin; public NFR margin 56.2% (9M 2026) as anchor.'}
 ];
 const pctKeys=new Set(['dutil','ubase','attach','ret','newc','margin']);
@@ -195,7 +195,7 @@ $('sliders').innerHTML=IN.map(i=>`<div class="sl"><div class="top"><label for="s
 function render(){
  const r=model(S);
  for(const i of IN){$('s-'+i.k).value=S[i.k];$('o-'+i.k).textContent=i.f(+S[i.k])}
- $('gp').textContent=m1(r.gp);$('rev').textContent=m1(r.rev);$('pct').textContent=(r.gp/NFR*100).toFixed(1)+'%';
+ $('gp').textContent=m1(r.gp);$('headline').textContent=`Three bay-level levers could add about AED ${Math.round(r.gp)} m of gross profit a year, roughly ${Math.round(r.gp/NFR*100)}% of non-fuel retail`;$('rev').textContent=m1(r.rev);$('pct').textContent=(r.gp/NFR*100).toFixed(1)+'%';
  $('bar').innerHTML=['L1','L2','L3'].map(k=>`<div style="flex:0 0 ${r[k]/r.rev*100}%;background:${C[k]}" title="${NM[k]}"></div>`).join('');
  $('leg').innerHTML=['L1','L2','L3'].map(k=>`<div><span class="sw" style="background:${C[k]}"></span><span>${NM[k]}</span><span class="num">${m1(r[k])} · ${(r[k]/r.rev*100).toFixed(0)}%</span></div>`).join('');
  $('jobsline').textContent=`${r.cap.toFixed(1)} jobs per bay per day at full use; ${(r.jobs/1e6).toFixed(2)} m lube jobs a year at ${(+S.ubase+ +S.dutil).toFixed(1)}% utilisation.`;

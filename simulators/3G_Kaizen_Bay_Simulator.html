@@ -84,8 +84,8 @@ button:focus-visible,input:focus-visible,.k:focus-within{outline:3px solid var(-
 </head>
 <body>
 <section class="band"><div class="wrap">
-  <h1 id="headline">A gemba-led Kaizen programme on the lube bays could add about AED 56 m of gross profit a year</h1>
-  <p class="sub">Discrete-event simulation of a single-bay ADNOC Distribution lube site (184 public bays across “over 200” lube stations), scaled to the network. Average bay use is under 45%, yet more than 1 in 4 drivers who arrive leave without being served, mostly at the evening peak. Kaizen shortens the job and smooths the peak, so more of them are served. Each fix is credited only for the gap ADNOC has not already closed, based on public evidence. Model v3 (Q3/9M 2026 data). Toggle any kaizen or change any assumption and the simulation reruns.</p>
+  <h1 id="headline">A gemba-led Kaizen programme on the lube bays could add about AED 57 m of gross profit a year</h1>
+  <p class="sub">Discrete-event simulation of a single-bay ADNOC Distribution lube site (184 public bays across 157 lube sites), scaled to the network. Average bay use is under 45%, yet more than 1 in 4 drivers who arrive leave without being served, mostly at the evening peak. Kaizen shortens the job and smooths the peak, so more of them are served. Each fix is credited only for the gap ADNOC has not already closed, based on public evidence. Model v3 (Q3/9M 2026 data). Toggle any kaizen or change any assumption and the simulation reruns.</p>
   <div class="hero">
     <div class="card">
       <h2>Value stream of one lube job, in minutes</h2>
@@ -310,13 +310,13 @@ const $=id=>document.getElementById(id);
 const ASM=[
  {k:'demand',l:'Would-be arrivals per site per day',v:[14,18,24],st:1,f:x=>x,why:'Calibrated to ~44% bay use, as in model v3. Verify: car counts at gemba.'},
  {k:'patience',l:'Mean driver patience',v:[8,15,25],st:1,f:x=>x+' min',why:'How long a driver will wait. Verify: count drive-offs vs queue length.'},
- {k:'bays',l:'Bays per site',v:[1,1,3],st:1,f:x=>x,why:'184 bays [PUBLIC, MoU release] vs “over 200” lube stations [PUBLIC, ADNOC lube-change page] → ~1 bay a site. Verify: site visits.'},
+ {k:'bays',l:'Bays per site',v:[1,1,3],st:1,f:x=>x,why:'184 bays [PUBLIC, Nissan MoU release] at 157 lube sites [PUBLIC, Q3 2026 results] → about 1.2 bays a site; modelled as 1. Verify: site visits.'},
  {k:'ticket',l:'Lube ticket (oil + filter + service)',v:[180,207,245],st:1,f:x=>'AED '+x,why:'Built from ADNOC’s published price card: oil AED 79–231 per 4 L + AED 25 service charge + filter (not published, AED 20–45). Base AED 207 = the core bill in the section above (ticket_model.py). Verify: bills at the bay.'},
  {k:'attach',l:'Current add-on attach rate',v:[.10,.20,.30],st:.01,f:x=>Math.round(x*100)+'%',why:'Wipers, filters, battery, AC. Verify: upsell offered Y/N, P7.'},
  {k:'addon',l:'Add-on ticket',v:[140,180,240],st:5,f:x=>'AED '+x,why:'Verify: service menu prices.'},
  {k:'comeback',l:'Current comeback rate',v:[.005,.02,.04],st:.005,f:x=>(x*100).toFixed(1)+'%',why:'Jobs redone (leak, wrong level). Verify: 1-star reviews mentioning leaks.'},
  {k:'margin',l:'Gross margin',v:[.45,.525,.60],st:.005,f:x=>(x*100).toFixed(1)+'%',why:'Anchor: public NFR margin 56.2%, 9M 2026.'}];
-const FIX={addon_min:6,cb_min:20,cb_cost:150,newc:0.5,chg:2,fuel_site:1005,k8gate:true,k8_known:.15,k8_fg_cov:.3,k8_offer_fg:.15,k8_offer_hh:.08,k8_accept:.3,k8_flag:.4,k8_now:.1,k8_book:.15,k8_optin:.7,k8_min_fg:2.5,k8_min_hh:3};
+const FIX={addon_min:6,cb_min:20,cb_cost:150,newc:0.5,chg:2.1,fuel_site:1005,k8gate:true,k8_known:.15,k8_fg_cov:.3,k8_offer_fg:.15,k8_offer_hh:.08,k8_accept:.3,k8_flag:.4,k8_now:.1,k8_book:.15,k8_optin:.7,k8_min_fg:2.5,k8_min_hh:3};
 const ROAD={
  K1:['Site operations manager','Fetch time ≤ 0.5 min; cycle ≤ 27.5 min','Low · stock-outs on rare models; kit the top-20 models (Pareto of the parc)','Walk & time 6 sites · 5S red-tag 2 pilot bays · kits live, roll to 10 sites'],
  K2:['Digital / ADNOC Rewards product','Check-in ≤ 1.5 min; 60% digital','Medium · app adoption; plate lookup as fallback','Map data rekeyed · prototype in app · live at pilots'],

@@ -20,15 +20,15 @@ Non-fuel transactions grew only +1.8% vs NFR GP +12.4%: growth is mix/price/prop
 VIC fresh tests 1,047k in 9M (+7.9%) ≈ 1.40 m a year run-rate
 
 === 4. UAE quick-lube market & ADNOC capacity (illustrative) ===
-Market lube jobs/yr ≈ 9.1 m ≈ AED 2.0 bn
-Aftermarket (IMARC 2024) ≈ AED 26.8 bn ≈ AED 5,879 per vehicle/yr
+Market lube jobs/yr ≈ 9.8 m ≈ AED 2.0 bn
+Aftermarket (IMARC 2024) ≈ AED 26.8 bn ≈ AED 5,765 per vehicle/yr
 utilisation  jobs_per_bay_day  jobs_yr_k market_share  lube_revenue_aed_m share_of_LTM_NFR_rev
-        35%              11.2        752         8.2%                 165                   9%
-        45%              14.4        967        10.6%                 213                  11%
-        55%              17.6       1182        13.0%                 260                  14%
-        65%              20.8       1397        15.3%                 307                  16%
-        75%              24.0       1612        17.7%                 355                  18%
-=> Every +10 pp bay utilisation on 184 bays ≈ AED 47 m revenue/yr (lube only)
+        35%              11.2        752         7.7%                 156                   8%
+        45%              14.4        967         9.9%                 200                  10%
+        55%              17.6       1182        12.1%                 245                  13%
+        65%              20.8       1397        14.3%                 289                  15%
+        75%              24.0       1612        16.5%                 334                  17%
+=> Every +10 pp bay utilisation on 184 bays ≈ AED 44 m revenue/yr (lube only)
 
 === 5. Attach-rate lever at 55% utilisation (add-on AED 180) ===
  attach_rate  addon_ticket_aed  addon_revenue_aed_m
@@ -37,13 +37,13 @@ utilisation  jobs_per_bay_day  jobs_yr_k market_share  lube_revenue_aed_m share_
          0.3               180                 64.0 
 
 === 6. Retention 45% -> 60%: ≈ AED 39 m extra lube revenue/yr
-=== 6. Retention 45% -> 70%: ≈ AED 65 m extra lube revenue/yr
+=== 6. Retention 45% -> 70%: ≈ AED 64 m extra lube revenue/yr
 
 === 7. Combined illustrative upside (util +10pp, attach 20%, retention 45->60%) ===
-Revenue ≈ AED 129 m/yr
-  low  margin 45%: GP ≈ AED 58 m = 5.4% of LTM NFR GP (AED 1,073 m)
-  base margin 56%: GP ≈ AED 73 m = 6.8% of LTM NFR GP (AED 1,073 m)
-  high margin 60%: GP ≈ AED 78 m = 7.2% of LTM NFR GP (AED 1,073 m)
+Revenue ≈ AED 126 m/yr
+  low  margin 45%: GP ≈ AED 57 m = 5.3% of LTM NFR GP (AED 1,073 m)
+  base margin 56%: GP ≈ AED 71 m = 6.6% of LTM NFR GP (AED 1,073 m)
+  high margin 60%: GP ≈ AED 76 m = 7.0% of LTM NFR GP (AED 1,073 m)
 
 === 8. OEM partnership prioritisation (score 0-5, weights 40/30/30) ===
                          brand  share_2025  dealer_network_depth  parc_growth  new_units_2025  partner_fit_score

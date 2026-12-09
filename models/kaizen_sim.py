@@ -34,7 +34,7 @@ def poisson(lam, r):
 # ---------------------------------------------------------------- inputs
 BAYS_NET = 184            # [PUBLIC: Nissan ME x ADNOC Dist MoU release, 1 May 2026]
 NFR_LTM_GP = 1073         # [PUBLIC: Q3 2026 MD&A 797 + FY25 MD&A Q4 276, AED m]
-BAYS_SITE = 1             # [ASSUMPTION 1, range 1-3]: 184 bays [PUBLIC] vs "over 200" lube stations [PUBLIC: adnocdistribution.ae car-care/lube-change, Nov 2026]
+BAYS_SITE = 1             # [ASSUMPTION 1, range 1-3]: 184 bays [PUBLIC: Nissan MoU] at 157 lube sites [PUBLIC: Q3 2026 results] = 1.2 bays a site
 OPEN_H = 16               # [ASSUMPTION 16, 14-18] 06:00-22:00
 # Hourly demand profile, 06:00..21:00 [ASSUMPTION: evening peak; verify Google Maps 'Popular times']
 PROFILE = [2, 4, 5, 6, 6, 6, 5, 5, 5, 6, 8, 10, 11, 10, 7, 4]
@@ -48,7 +48,7 @@ BASE = dict(demand=18.0,    # would-be arrivals per site per day [ASSUMPTION 14-
             patience=15.0,  # mean customer patience, min [ASSUMPTION 8-25; verify review text 'waited']
             ticket=round(base_case()['core']),  # [PUBLIC-derived: ticket_model.py core bill, AED 207; range 180-245]
             addon=180, addon_min=6.0, attach=0.20, comeback=0.02, cb_min=20.0,
-            cb_cost=150, margin=0.525, newc=0.50, chg=2.0,
+            cb_cost=150, margin=0.525, newc=0.50, chg=2.1,
             fuel_site=1005,  # fuel visits per station per day [PUBLIC-derived: 156.4 m UAE fuel txns 9M 2026 / 570 stations / 273 days]
             k8_gate=True,    # K8 prompt shown only when a bay is free
             # K8 first-visit quick check (new cars), all [ASSUMPTION low/base/high in K8_RANGES]

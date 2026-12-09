@@ -61,7 +61,7 @@ net = dict(stations_total=1081, stations_uae=570, stations_ksa=264, stations_egy
 lube_bays = 184                 # [PUBLIC: Nissan Middle East MoU press release, 1 May 2026]
 
 # UAE market - NOT part of the ADNOC release, carried forward unchanged
-uae_parc = 4_560_000            # [PUBLIC: Salik via Khaleej Times, Jun 2025]
+uae_parc = 4_650_000            # [PUBLIC: Salik, end Q3 2025 (Khaleej Times); verified 9 Dec 2026]
 new_sales_2025 = 335_772        # [PUBLIC: bestsellingcarsblog, FY2025]
 brand_share_2025 = {"Toyota": .244, "Nissan": .141, "Chinese brands (est.)": .175}
 brand_share_9m26 = {"Toyota": .209, "Nissan": .129}   # [PUBLIC: ZigWheels, 9M 2026]
@@ -136,8 +136,8 @@ print(f"VIC fresh tests {net['vic_fresh_tests_9m26_k']:,}k in 9M (+{net['vic_fre
 
 # ================================================================ 4. CAR CARE SIZING (ASSUMPTIONS)
 A = dict(
-    oil_changes_per_vehicle_yr=2.0,  # ASSUMPTION 1.5-2.5: UAE ~25-30k km/yr, 10-15k km intervals
-    ticket_aed=220,                  # ASSUMPTION 180-280: quick-lube ticket incl. filter (price boards, P3)
+    oil_changes_per_vehicle_yr=2.1,  # PUBLIC-derived: ~20,800 km/yr (Caltex: 103,900 km on a 5-year-old GCC car) / 10,000 km interval (Toyota, PitStop Arabia); range 1.5-2.5
+    ticket_aed=207,                  # PUBLIC-derived: ADNOC lube price card (oil AED 79-231/4 L + AED 25 service) + filter; ticket_model.py; range 180-245
     op_hours=16,                     # ASSUMPTION 14-24: bay operating hours/day (site visit)
     job_minutes=30,                  # ASSUMPTION 25-40: lube job incl. handover (mystery shop, P7)
 )
@@ -165,7 +165,7 @@ for i, v in enumerate(cap["lube_revenue_aed_m"]):
 ax.set_xlabel(f"Bay utilisation ({lube_bays} lube bays)"); ax.set_ylabel("Lube revenue, AED m / yr")
 ax.yaxis.grid(True, color="#eeeeee"); ax.set_axisbelow(True)
 ax.set_title(f"Each +10 pp of bay utilisation ≈ AED {per10:.0f}m a year", loc="left", color=TXT, fontsize=11)
-fig.text(0.01, 0.01, "Illustrative: 16 h/day, 30-min job, AED 220 ticket (assumptions to validate)", fontsize=8, color=TXT2)
+fig.text(0.01, 0.01, "Illustrative: 16 h/day, 30-min job, AED 207 ticket (ADNOC price card; hours and job time to validate)", fontsize=8, color=TXT2)
 fig.tight_layout(rect=(0, .03, 1, 1)); fig.savefig("charts/2_bay_utilisation.png", dpi=180); plt.close()
 
 # ================================================================ 5. ATTACH-RATE LEVER
