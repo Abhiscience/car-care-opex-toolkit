@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible,.k:focus-within{outline:3px solid var(-
 </head>
 <body>
 <section class="band"><div class="wrap">
-  <h1 id="headline">A gemba-led Kaizen programme on the lube bays could add about AED 34 m of gross profit a year</h1>
+  <h1 id="headline">A gemba-led Kaizen programme on the lube bays could add about AED 56 m of gross profit a year</h1>
   <p class="sub">Discrete-event simulation of a single-bay ADNOC Distribution lube site (184 public bays across “over 200” lube stations), scaled to the network. Average bay use is under 45%, yet more than 1 in 4 drivers who arrive leave without being served, mostly at the evening peak. Kaizen shortens the job and smooths the peak, so more of them are served. Each fix is credited only for the gap ADNOC has not already closed, based on public evidence. Model v3 (Q3/9M 2026 data). Toggle any kaizen or change any assumption and the simulation reruns.</p>
   <div class="hero">
     <div class="card">
@@ -99,6 +99,16 @@ button:focus-visible,input:focus-visible,.k:focus-within{outline:3px solid var(-
       <p class="note" id="gpsub" style="margin-top:6px"></p>
       <table id="kpi"></table>
     </aside>
+  </div>
+</div></section>
+
+<section class="band" id="baytime"><div class="wrap">
+  <h2>Bay time table: minutes per step, today and with Kaizen</h2>
+  <p class="note">One lube job, step by step. "Today" already credits what ADNOC has in place (public evidence); "With Kaizen" applies the fixes ticked below. It updates when you tick a kaizen or move a step slider.</p>
+  <div class="two" style="margin-top:12px">
+    <div><table class="stack" id="bayt"></table></div>
+    <div><h3 class="pbh" style="margin-top:0">What the saved time is worth</h3><table class="stack" id="bays"></table>
+      <p class="note" id="baysn" style="margin-top:8px"></p></div>
   </div>
 </div></section>
 
@@ -351,7 +361,28 @@ function render(){
  const top=Math.max(d,...segs.map(s=>s[1]+Math.max(0,s[2])),1),bot=Math.min(0,...segs.map(s=>s[1]+Math.min(0,s[2]))),span=top-bot,P=v=>(v-bot)/span*100;
  $('wf').innerHTML=(segs.length?segs.map(([k,b,v])=>`<div class="wr"><span>${k} ${KZ[k][0].split(' (')[0].split(',')[0]}</span><div class="t"><div style="left:${P(Math.min(b,b+v))}%;width:${Math.abs(v)/span*100}%;${v<0?'background:var(--claret)':''}"></div></div><span class="num">${v>=0?'+':''}${v.toFixed(1)}</span></div>`).join(''):'<p class="note">Tick a kaizen to see its value.</p>')+
   `<div class="wr tot"><span>Total, AED m</span><div class="t"><div style="left:${P(Math.min(0,d))}%;width:${Math.abs(d)/span*100}%"></div></div><span class="num">${d>=0?'+':''}${d.toFixed(1)}</span></div>`;
- drawDay();roadmap();if(typeof drawPB==='function')drawPB();if(typeof k8calc==='function'){k8calc();k8draw();k8imp()}$('senst').innerHTML='';
+ drawBayTable(on);drawDay();roadmap();if(typeof drawPB==='function')drawPB();if(typeof k8calc==='function'){k8calc();k8draw();k8imp()}$('senst').innerHTML='';
+}
+function drawBayTable(on){
+ const now=build(B(),steps0,[],AD).steps,aft=build(B(),steps0,on,AD).steps;
+ const who=i=>Object.entries(KZ).filter(([k,v])=>i in v[1]&&on.includes(k)).map(([k,v])=>`${k} ${v[0].split(' (')[0]}`).join('; ')||'—';
+ const lab={VA:'Value-adding',NNVA:'Necessary',NVA:'Waste'};
+ const tn=now.reduce((a,b)=>a+b,0),ta=aft.reduce((a,b)=>a+b,0);
+ const row=(i)=>{const sv=now[i]-aft[i];return `<tr><td>${i+1}. ${STEPS[i][0]}</td><td>${lab[STEPS[i][2]]}</td><td class="n">${now[i].toFixed(1)}</td><td class="n">${aft[i].toFixed(1)}</td><td class="n ${sv>0.05?'up':''}">${sv>0.05?'−'+sv.toFixed(1):'0'}</td><td>${sv>0.05?who(i):'—'}</td></tr>`};
+ $('bayt').innerHTML='<thead><tr><th>Step</th><th>Type</th><th class="n">Today (min)</th><th class="n">With Kaizen (min)</th><th class="n">Saved (min)</th><th>Fix that saves it</th></tr></thead><tbody>'+
+  STEPS.map((_,i)=>row(i)).join('')+`<tr class="tot"><td><b>Total bay time per car</b></td><td></td><td class="n"><b>${tn.toFixed(1)}</b></td><td class="n"><b>${ta.toFixed(1)}</b></td><td class="n up"><b>−${(tn-ta).toFixed(1)} (${Math.round((tn-ta)/tn*100)}%)</b></td><td></td></tr></tbody>`;
+ const bays=B().bays,svCar=tn-ta,capN=OPEN_H*60/tn,capA=OPEN_H*60/ta,servN=CUR.served/bays,servA=FUT.served/bays;
+ const hrsDay=servN*svCar/60,hrsYr=hrsDay*365,netHrs=hrsYr*BAYS_NET;
+ const r=[['Minutes saved per car',svCar.toFixed(1)+' min'],
+  ["Bay hours freed per bay a day (at today's volume)",hrsDay.toFixed(1)+' h'],
+  ['Bay hours freed per bay a year',Math.round(hrsYr).toLocaleString()+' h'],
+  [`Bay hours freed, network of ${BAYS_NET} bays a year`,Math.round(netHrs).toLocaleString()+' h'],
+  ['Max jobs per bay a day if fully busy ('+OPEN_H+' h)',`${capN.toFixed(0)} → ${capA.toFixed(0)}`],
+  ['Cars actually served per bay a day (simulated)',`${servN.toFixed(1)} → ${servA.toFixed(1)}`],
+  ['Extra jobs a year, network',Math.round((FUT.jobs-CUR.jobs)/1e3).toLocaleString()+'k'],
+  ['Extra gross profit a year, network',f1(FUT.gp-CUR.gp)]];
+ $('bays').innerHTML='<thead><tr><th>Measure</th><th class="n">Value</th></tr></thead><tbody>'+r.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td></tr>`).join('')+'</tbody>';
+ $('baysn').textContent='Freed hours turn into money only when there are cars to fill them: the evening peak, where drivers now leave the queue. Hence the extra jobs and profit come from fewer lost drivers, not from idle off-peak time.';
 }
 function drawDay(){const s=$('day'),W=s.clientWidth,H=s.clientHeight;if(!W||!CUR)return;
  const pl=34,pr=8,pt=14,pb=30,mx=Math.max(...CUR.bh,...FUT.bh,0.1),yt=Math.ceil(mx*2)/2,gw=(W-pl-pr)/OPEN_H,bw=Math.max(2,gw*0.36),Y=v=>H-pb-v/yt*(H-pt-pb);
