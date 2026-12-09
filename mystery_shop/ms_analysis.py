@@ -21,7 +21,7 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
                      "axes.edgecolor": "#d0d0d0"})
 
 # ---------------------------------------------------------------- model v3 inputs being replaced
-MODEL_V3 = dict(ticket_aed=220, job_minutes=30, op_hours=16, attach_rate=0.20, addon_ticket_aed=180,
+MODEL_V3 = dict(ticket_aed=207, job_minutes=30, op_hours=16, attach_rate=0.20, addon_ticket_aed=180,
                 lube_bays=184)   # [ASSUMPTION x5 in adnoc_carcare_model.py v3]; 184 bays [PUBLIC: Nissan MoU PR, 1 May 2026]
 GRADE_MIX = {"mineral": 0.2, "semi": 0.4, "synth": 0.4}
 # [ASSUMPTION: grade mix 20/40/40 (range: synth 25-60%) - UAE parc is young and many OEMs specify

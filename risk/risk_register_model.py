@@ -18,13 +18,13 @@ CERT_TARGET = 600              # [PUBLIC: same - "600+ technicians"]
 VIC_TESTS_YR = 1047e3 / 0.75   # [PUBLIC: Q3 MD&A 1,047k fresh tests 9M26] annualised
 NFR_LTM_GP = 797 + 276         # [PUBLIC: Q3 MD&A + FY25 MD&A] = 1,073
 NFR_MARGIN = 797 / 1417        # [PUBLIC: Q3 MD&A] 56.2%
-UAE_PARC = 4.56e6              # [PUBLIC: Salik / Khaleej Times, Jun 2025]
+UAE_PARC = 4.65e6              # [PUBLIC: Salik, end Q3 2025; verified 9 Dec 2026]
 FIXMATE_OUTLETS = 4            # [PUBLIC: Q3 MD&A]
 
 out = {}
 
 # ---------------- A. Programme upside (D6) under uncertainty
-ticket = tri(180, 220, 280)          # ASSUMPTION lube ticket
+ticket = tri(180, 207, 245)          # PUBLIC-derived base: ADNOC lube price card (ticket_model.py); range ASSUMPTION
 changes = tri(1.5, 2.0, 2.5)         # ASSUMPTION oil changes / vehicle / yr
 job_min = tri(25, 30, 40)            # ASSUMPTION job time
 op_h = tri(14, 16, 24)               # ASSUMPTION bay hours / day

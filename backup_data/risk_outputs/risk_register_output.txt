@@ -1,15 +1,15 @@
-upside_rev                       {'p10': 112.79, 'p50': 140.0, 'p90': 175.18}
-upside_rev_net_overlap           {'p10': 100.92, 'p50': 125.13, 'p90': 156.52}
-upside_gp_net                    {'p10': 53.41, 'p50': 67.21, 'p90': 85.02}
-double_count_aed_m               {'p10': 10.21, 'p50': 14.64, 'p90': 20.67}
+upside_rev                       {'p10': 108.24, 'p50': 133.38, 'p90': 165.9}
+upside_rev_net_overlap           {'p10': 97.05, 'p50': 119.58, 'p90': 148.73}
+upside_gp_net                    {'p10': 51.4, 'p50': 64.25, 'p90': 80.78}
+double_count_aed_m               {'p10': 9.6, 'p50': 13.64, 'p90': 19.04}
 upside_gp_share_nfr              {'p10': 0.05, 'p50': 0.06, 'p90': 0.08}
-upside_p90_p10_ratio             1.551
+upside_p90_p10_ratio             1.533
 min_cert_fte                     {'p10': 460.14, 'p50': 530.43, 'p90': 637.4}
 cert_retained_m18                {'p10': 296.06, 'p50': 355.71, 'p90': 415.13}
 p_cert_shortfall                 0.997
 cert_gap_fte                     {'p10': 82.98, 'p50': 178.87, 'p90': 294.24}
-tech_rev_at_risk                 {'p10': 19.19, 'p50': 41.71, 'p90': 69.91}
-training_rev_loss_oneoff         {'p10': 5.39, 'p50': 8.1, 'p90': 12.13}
+tech_rev_at_risk                 {'p10': 18.37, 'p50': 39.91, 'p90': 66.7}
+training_rev_loss_oneoff         {'p10': 5.06, 'p50': 7.54, 'p90': 11.21}
 wash_net_gp_10k_subs             {'p10': 1.41, 'p50': 3.46, 'p90': 5.21}
 p_wash_net_negative              0.034
 wash_exist_gp_per_sub_m          {'p10': -16.18, 'p50': 1.23, 'p90': 10.7}
@@ -26,26 +26,10 @@ wash_p_negative_newshare_50      0.0
 wash_net_gp_10k_newshare_60      {'p10': 5.21, 'p50': 6.96, 'p90': 8.35}
 wash_p_negative_newshare_60      0.0
 wash_extra_washes_10k_yr         {'p10': 152221.41, 'p50': 215384.72, 'p90': 290526.46}
-nissan_rev_at_risk               {'p10': 2.51, 'p50': 4.32, 'p90': 7.22}
-nissan_share_drop_effect         {'p10': 0.21, 'p50': 0.37, 'p90': 0.61}
-fixmate_gross_rev_lost_m24       {'p10': 3.06, 'p50': 5.81, 'p90': 10.05}
-fixmate_net_gp_lost_m24          {'p10': 1.26, 'p50': 2.43, 'p90': 4.31}
-fixmate_today_gross              {'p10': 1.3, 'p50': 2.16, 'p90': 3.18}
+nissan_rev_at_risk               {'p10': 2.39, 'p50': 4.11, 'p90': 6.82}
+nissan_share_drop_effect         {'p10': 0.2, 'p50': 0.35, 'p90': 0.58}
+fixmate_gross_rev_lost_m24       {'p10': 2.87, 'p50': 5.42, 'p90': 9.29}
+fixmate_net_gp_lost_m24          {'p10': 1.16, 'p50': 2.22, 'p90': 3.9}
+fixmate_today_gross              {'p10': 1.22, 'p50': 2.01, 'p90': 2.94}
 vic_funnel_rev                   {'p10': 6.36, 'p50': 12.39, 'p90': 22.4}
 vic_p90_p10_ratio                3.523
-R01 tech L 4 I 5 (fin 4 / non-fin 5) P50 GP 22.3 -> 20 Red Year 1
-R02 visits L 4 I 4 (fin 4 / non-fin 3) P50 GP 20.6 -> 16 Red First 90 days
-R03 assump L 4 I 4 (fin 4 / non-fin 3) P50 GP 17.0 -> 16 Red First 90 days
-R04 change L 4 I 4 (fin 4 / non-fin 4) P50 GP 23.3 -> 16 Red Year 1
-R05 nissan L 3 I 4 (fin 2 / non-fin 4) P50 GP 2.3 -> 12 Amber First 90 days
-R06 dealer L 3 I 4 (fin 1 / non-fin 4) P50 GP 1.1 -> 12 Amber Year 1
-R07 autopro L 4 I 3 (fin 3 / non-fin 3) P50 GP 14.9 -> 12 Amber Year 1
-R08 vic L 2 I 5 (fin 3 / non-fin 5) P50 GP 6.6 -> 10 Amber First 90 days
-R09 wash L 3 I 3 (fin 3 / non-fin 3) P50 GP 7.0 -> 9 Amber Year 1
-R10 double L 3 I 3 (fin 3 / non-fin 3) P50 GP 7.9 -> 9 Amber Year 1
-R11 congest L 3 I 3 (fin 2 / non-fin 3) P50 GP 5.0 -> 9 Amber Year 1
-R12 upsell L 3 I 3 (fin 2 / non-fin 3) P50 GP 3.4 -> 9 Amber Year 1
-R13 privacy L 2 I 4 (fin 3 / non-fin 4) P50 GP 6.3 -> 8 Amber First 90 days
-R14 fixmate L 4 I 2 (fin 2 / non-fin 2) P50 GP 2.4 -> 8 Amber First 90 days
-R15 mix L 3 I 2 (fin 2 / non-fin 2) P50 GP 3.5 -> 6 Green Year 2
-saved

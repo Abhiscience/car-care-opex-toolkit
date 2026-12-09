@@ -15,7 +15,7 @@ EV charge points / The Hub sites / Americana QSRs,433 / 8 / 14 open,ADNOC Distri
 Lube bays,184,Nissan Middle East x ADNOC Distribution MoU release (Al Bawaba),2026-05-01,"all models, both simulators"
 Technicians to upskill,600+,Nissan Middle East x ADNOC Distribution MoU release,2026-05-01,risk model
 Lube price card,"Voyager AED 79/112/153/231 per 4 L, AED 25 service, AED 239 flush",adnocdistribution.ae car care lube-change page,2026-11 (accessed),"ticket_model.py, Kaizen simulator (ticket AED 207)"
-UAE vehicle parc,4.56 m,Salik via Khaleej Times,2025-06,"adnoc_carcare_model.py, risk model"
+UAE vehicle parc,4.65 m,Salik (Khaleej Times),2025-09,"adnoc_carcare_model.py, risk model"
 UAE new car sales 2025,"335,772",Best Selling Cars Blog,FY2025,adnoc_carcare_model.py
 Brand share Toyota / Nissan,24.4% / 14.1% (2025); 20.9% / 12.9% (9M 2026),Best Selling Cars Blog; ZigWheels,2026-11,"adnoc_carcare_model.py, risk register"
 UAE automotive aftermarket,USD 7.3 bn,IMARC,2024,adnoc_carcare_model.py
